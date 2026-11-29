@@ -19,6 +19,14 @@ namespace GoPress.Infrastructure.Repositories
         {
             _context = context;
         }
+
+        public async Task<SupportMessage> CreateSupportMessageAsync(SupportMessage supportMessage)
+        {
+          await _context.SupportMessages.AddAsync(supportMessage);
+            await _context.SaveChangesAsync();
+                return supportMessage;
+        }
+
         public async Task<SupportTicket> CreateSupportTicketAsync(SupportTicket supportTicket)
         {
             await _context.SupportTickets.AddAsync(supportTicket);
