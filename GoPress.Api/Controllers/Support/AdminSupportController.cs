@@ -1,4 +1,6 @@
-﻿using GoPress.Application.Features.Support.GetSupportTicket.Queries;
+﻿using GoPress.Application.Features.Support.CreateSupportTicket.Command;
+using GoPress.Application.Features.Support.CreateSupportTicket.CommandHandler;
+using GoPress.Application.Features.Support.GetSupportTicket.Queries;
 using GoPress.Domain.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -9,13 +11,13 @@ namespace GoPress.Api.Controllers.Support
 {
     [Route("api/admin/support")]
     [ApiController]
-    [Authorize(Roles ="Admin")]
+    [Authorize(Roles = "Admin")]
     public class AdminSupportController : ControllerBase
     {
         private readonly IMediator _mediator;
         public AdminSupportController(IMediator mediator)
         {
-            _mediator = mediator;   
+            _mediator = mediator;
         }
 
         [HttpGet("Get-All-Tiket")]
@@ -44,5 +46,19 @@ namespace GoPress.Api.Controllers.Support
             return Ok(response);
         }
 
+
+        [HttpPut("Update-Ticket-Status")]
+        public async Task<IActionResult> UpdateTicketStatus([FromBody] UpdateSupportTicketStatusCommand request)
+        {
+
+            var response = await _mediator.Send(request);
+
+            if (!response.Data)
+            {
+                return BadRequest(response);
+            }
+
+            return Ok(response);
+        }
     }
 }
