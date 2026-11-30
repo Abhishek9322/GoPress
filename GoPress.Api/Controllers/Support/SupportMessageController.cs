@@ -22,8 +22,7 @@ namespace GoPress.Api.Controllers.Support
         }
 
         [HttpPost("Send")]
-        public async Task<IActionResult> SendMessage(
-           [FromBody] SendSupportMessageDto request)
+        public async Task<IActionResult> SendMessage([FromBody] SendSupportMessageDto request)
         {
             var currentUser = User.GetCurrentUser();
 
