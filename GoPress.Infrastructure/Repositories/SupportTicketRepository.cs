@@ -27,6 +27,16 @@ namespace GoPress.Infrastructure.Repositories
                 return supportMessage;
         }
 
+        public async Task<List<SupportMessage>> GetMessagesByTicketIdAsync(int ticketId)
+        {
+            return await _context.SupportMessages
+                 .Include(m => m.Sender)
+                 .Where(m => m.SupportTicketId == ticketId && !m.IsDeleted)
+                 .OrderBy(m => m.CreatedAt)
+                 .AsNoTracking()
+                 .ToListAsync();
+        }
+
         public async Task<SupportTicket> CreateSupportTicketAsync(SupportTicket supportTicket)
         {
             await _context.SupportTickets.AddAsync(supportTicket);
@@ -109,6 +119,7 @@ namespace GoPress.Infrastructure.Repositories
                 .FirstOrDefaultAsync();
         }
 
+     
         public async Task<SupportTicket?> GetSupportTicketByIdAsync(int ticketId)
         {
             return await _context.SupportTickets

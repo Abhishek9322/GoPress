@@ -1,5 +1,5 @@
 ﻿using GoPress.Application.Features.Orders.Responses;
-using GoPress.Application.Features.Support.CreateSupportTicket.Command;
+using GoPress.Application.Features.Support.SupportMessages.CreateSupportMessage.command;
 using GoPress.Application.Interfaces.Repositories;
 using GoPress.Domain.Entities;
 using GoPress.Domain.Enums;
@@ -11,7 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GoPress.Application.Features.Support.CreateSupportTicket.CommandHandler
+namespace GoPress.Application.Features.Support.SupportMessages.CreateSupportMessage.commandHandler
 {
     public class SendSupportMessageCommandHandler : IRequestHandler<SendSupportMessageCommand, Response<int>>
     {

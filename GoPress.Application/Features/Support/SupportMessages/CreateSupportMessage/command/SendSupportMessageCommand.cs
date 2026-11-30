@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace GoPress.Application.Features.Support.CreateSupportTicket.Command
+namespace GoPress.Application.Features.Support.SupportMessages.CreateSupportMessage.command
 {
     public class SendSupportMessageCommand:IRequest<Response<int>>
     {
