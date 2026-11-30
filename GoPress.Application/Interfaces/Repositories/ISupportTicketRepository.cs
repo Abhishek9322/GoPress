@@ -15,6 +15,8 @@ namespace GoPress.Application.Interfaces.Repositories
         Task<SupportTicket> CreateSupportTicketAsync(SupportTicket supportTicket);
 
         Task<SupportMessage> CreateSupportMessageAsync(SupportMessage supportMessage);
+
+        Task<List<SupportMessage>> GetMessagesByTicketIdAsync(int ticketId);
         Task<SupportTicket?> GetSupportTicketByIdAsync(int ticketId);
 
         Task<List<SupportTicket>> GetByOrderIdAsync(int orderId);
