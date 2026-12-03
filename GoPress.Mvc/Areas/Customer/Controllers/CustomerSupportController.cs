@@ -16,7 +16,7 @@ namespace GoPress.Mvc.Areas.Customer.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public IActionResult Help()
         {
             return View();
         }

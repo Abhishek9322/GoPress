@@ -1,0 +1,190 @@
+﻿@{
+    ViewData["Title"] = "Help & Support";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet"
+      href="~/css/customer-help.css"
+      asp-append-version="true" />
+
+<div class="help-page">
+
+    <div class="help-container">
+
+        <!-- HERO SECTION -->
+
+        <section class="help-hero">
+
+            <div class="help-hero-content">
+
+                <span class="help-hero-label">
+                    GOPRESS CUSTOMER CARE
+                </span>
+
+                <h1>
+                    Welcome to GoPress Help & Support
+                </h1>
+
+                <p>
+                    We're here to make your laundry experience simple
+                    and convenient. Explore our services, manage your
+                    support requests, and get assistance whenever
+                    you need it.
+                </p>
+
+            </div>
+
+            <i class="bi bi-headset help-hero-decoration"></i>
+
+        </section>
+
+
+        <!-- INFORMATION SECTION -->
+
+        <section class="help-information">
+
+            <div class="help-section-heading">
+
+                <h3>How Can We Help You?</h3>
+
+                <p>
+                    Everything you need to know about using GoPress
+                    and managing your laundry services.
+                </p>
+
+            </div>
+
+
+            <div class="row g-4">
+
+                <!-- MANAGE ORDERS -->
+
+                <div class="col-md-4">
+
+                    <div class="help-info-card">
+
+                        <i class="bi bi-bag-check help-card-icon"></i>
+
+                        <h5>Manage Your Orders</h5>
+
+                        <p>
+                            Easily place laundry orders, track your
+                            order status, and stay updated throughout
+                            the pickup and delivery process.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PICKUP AND DELIVERY -->
+
+                <div class="col-md-4">
+
+                    <div class="help-info-card">
+
+                        <i class="bi bi-truck help-card-icon"></i>
+
+                        <h5>Pickup & Delivery</h5>
+
+                        <p>
+                            GoPress connects customers with shop owners
+                            and delivery partners to make laundry
+                            pickup and delivery convenient.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER SUPPORT -->
+
+                <div class="col-md-4">
+
+                    <div class="help-info-card">
+
+                        <i class="bi bi-headset help-card-icon"></i>
+
+                        <h5>Customer Support</h5>
+
+                        <p>
+                            Facing an issue with your order, payment,
+                            pickup, or delivery? Create a support
+                            ticket and communicate with our team.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT ACTION SECTION -->
+
+        <section class="support-action-card">
+
+            <div class="support-action-content">
+
+                <h4>Need Help With Something?</h4>
+
+                <p>
+                    Our support team is ready to assist you.
+                    View your existing support requests or create
+                    a new ticket to get help with your issue.
+                </p>
+
+            </div>
+
+
+            <div class="support-buttons">
+
+                <!-- ALL TICKETS -->
+
+                <a asp-area="Customer"
+                   asp-controller="Support"
+                   asp-action="Index"
+                   class="btn-all-tickets">
+
+                    <i class="bi bi-ticket-perforated"></i>
+
+                    All Tickets
+
+                </a>
+
+
+                <!-- CREATE TICKET -->
+
+                <a asp-area="Customer"
+                   asp-controller="CustomerSupport"
+                   asp-action="CreateSupportTicket"
+                   class="btn-create-ticket">
+
+                    <i class="bi bi-plus-circle"></i>
+
+                    Create Ticket
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="help-footer">
+
+            <p>
+                Thank you for choosing GoPress. We're always here to help you!
+            </p>
+
+        </footer>
+
+    </div>
+
+</div>
