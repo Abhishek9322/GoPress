@@ -1,0 +1,317 @@
+﻿/* =========================================
+   GOPRESS HELP & SUPPORT
+========================================= */
+
+.help-page {
+    background: #f5f8fc;
+    min-height: 90vh;
+    padding: 35px 25px 25px;
+}
+
+.help-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.help-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #087f9b, #06b6d4);
+    border-radius: 18px;
+    padding: 48px 45px;
+    margin-bottom: 38px;
+    color: #ffffff;
+}
+
+.help-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.help-hero h1 {
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.help-hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #e8fbff;
+    max-width: 650px;
+    margin: 0;
+}
+
+.help-hero-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #d5f8ff;
+    margin-bottom: 15px;
+}
+
+.help-hero-decoration {
+    position: absolute;
+    right: 65px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 125px;
+    color: rgba(255, 255, 255, 0.13);
+    pointer-events: none;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.help-section-heading {
+    margin-bottom: 23px;
+}
+
+    .help-section-heading h3 {
+        font-size: 23px;
+        font-weight: 750;
+        color: #1e293b;
+        margin-bottom: 8px;
+    }
+
+    .help-section-heading p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+    }
+
+/* =========================================
+   INFORMATION CARDS
+========================================= */
+
+.help-info-card {
+    height: 100%;
+    padding: 26px 24px;
+    background: #ffffff;
+    border: 1px solid #e8eef5;
+    border-radius: 14px;
+    transition: all 0.25s ease;
+}
+
+    .help-info-card:hover {
+        transform: translateY(-5px);
+        border-color: #a5eaf3;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+.help-card-icon {
+    font-size: 27px;
+    color: #0891b2;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.help-info-card h5 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 11px;
+}
+
+.help-info-card p {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: #64748b;
+    margin: 0;
+}
+
+/* =========================================
+   SUPPORT ACTION SECTION
+========================================= */
+
+.support-action-card {
+    background: #ffffff;
+    border: 1px solid #e8eef5;
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.support-action-content {
+    max-width: 600px;
+}
+
+    .support-action-content h4 {
+        font-size: 21px;
+        font-weight: 750;
+        color: #1e293b;
+        margin-bottom: 9px;
+    }
+
+    .support-action-content p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #64748b;
+        margin: 0;
+    }
+
+/* =========================================
+   SUPPORT BUTTONS
+========================================= */
+
+.support-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.btn-all-tickets,
+.btn-create-ticket {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 21px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-all-tickets {
+    background: #ffffff;
+    color: #087f9b;
+    border: 1px solid #0891b2;
+}
+
+    .btn-all-tickets:hover {
+        background: #e6f9fc;
+        color: #0e7490;
+        border-color: #0e7490;
+    }
+
+.btn-create-ticket {
+    background: #0891b2;
+    color: #ffffff;
+    border: 1px solid #0891b2;
+}
+
+    .btn-create-ticket:hover {
+        background: #0e7490;
+        border-color: #0e7490;
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+
+    .btn-all-tickets i,
+    .btn-create-ticket i {
+        font-size: 16px;
+    }
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.help-footer {
+    text-align: center;
+    padding: 27px 10px 10px;
+}
+
+    .help-footer p {
+        font-size: 13px;
+        color: #94a3b8;
+        margin: 0;
+    }
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 992px) {
+
+    .support-action-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .support-buttons {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .help-page {
+        padding: 22px 15px;
+    }
+
+    .help-hero {
+        padding: 35px 27px;
+        margin-bottom: 30px;
+    }
+
+        .help-hero h1 {
+            font-size: 26px;
+        }
+
+        .help-hero p {
+            font-size: 14px;
+        }
+
+    .help-hero-decoration {
+        display: none;
+    }
+
+    .help-section-heading h3 {
+        font-size: 21px;
+    }
+
+    .help-info-card {
+        padding: 23px 20px;
+    }
+
+    .support-action-card {
+        padding: 25px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .help-page {
+        padding: 18px 11px;
+    }
+
+    .help-hero {
+        padding: 30px 21px;
+        border-radius: 13px;
+    }
+
+        .help-hero h1 {
+            font-size: 23px;
+        }
+
+    .support-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .support-buttons a {
+            width: 100%;
+        }
+
+    .support-action-content h4 {
+        font-size: 19px;
+    }
+}
