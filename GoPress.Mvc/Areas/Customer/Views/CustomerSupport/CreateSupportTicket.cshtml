@@ -1,284 +1,194 @@
 ﻿@model GoPress.Mvc.Areas.Customer.Models.CreateSupportTicketViewModel
 
 @{
-        ViewData["Title"] = "Create Support Ticket";
-      Layout = "_Layout";
+    ViewData["Title"] = "Create Support Ticket";
+    Layout = "_Layout";
 }
+
 @section Styles {
-
-    <style>
-
-        .support-page {
-            padding: 35px 20px;
-            background: #f5f8fc;
-            min-height: 85vh;
-        }
-
-        .support-container {
-            max-width: 950px;
-            margin: auto;
-        }
-
-        .support-header {
-            margin-bottom: 25px;
-        }
-
-        .support-header h2 {
-            font-size: 27px;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 8px;
-        }
-
-        .support-header p {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .support-card {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-            border: 1px solid #e8eef5;
-        }
-
-        .support-card-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 28px;
-        }
-
-        .support-icon {
-            width: 48px;
-            height: 48px;
-            background: #e0f7fa;
-            color: #0891b2;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-        }
-
-        .support-card-title h4 {
-            margin: 0;
-            color: #1e293b;
-            font-weight: 700;
-            font-size: 19px;
-        }
-
-        .support-card-title span {
-            font-size: 13px;
-            color: #64748b;
-        }
-
-        .form-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #334155;
-            margin-bottom: 8px;
-        }
-
-        .form-control,
-        .form-select {
-            border: 1px solid #dbe4ee;
-            border-radius: 9px;
-            padding: 12px 14px;
-            font-size: 14px;
-            color: #334155;
-            box-shadow: none !important;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: #06b6d4;
-            box-shadow: 0 0 0 3px rgba(6,182,212,0.10) !important;
-        }
-
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .form-text {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-        .validation-message {
-            color: #dc2626;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        .support-info {
-            background: #ecfeff;
-            border: 1px solid #cffafe;
-            border-radius: 10px;
-            padding: 15px;
-            margin-top: 25px;
-            display: flex;
-            gap: 12px;
-        }
-
-        .support-info i {
-            color: #0891b2;
-            font-size: 19px;
-        }
-
-        .support-info p {
-            margin: 0;
-            color: #155e75;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .support-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-top: 30px;
-        }
-
-        .btn-cancel {
-            background: #f1f5f9;
-            color: #475569;
-            padding: 11px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            border: none;
-        }
-
-        .btn-submit {
-            background: #0891b2;
-            color: white;
-            padding: 11px 25px;
-            border-radius: 8px;
-            border: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .btn-submit:hover {
-            background: #0e7490;
-            color: white;
-        }
-
-        .btn-submit:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .alert {
-            border-radius: 9px;
-            font-size: 14px;
-        }
-
-        @@media(max-width: 576px) {
-
-            .support-page {
-                padding: 20px 12px;
-            }
-
-            .support-card {
-                padding: 22px 17px;
-            }
-
-            .support-header h2 {
-                font-size: 22px;
-            }
-
-            .support-actions {
-                flex-direction: column;
-            }
-
-            .support-actions button,
-            .support-actions a {
-                width: 100%;
-                text-align: center;
-            }
-        }
-
-    </style>
+    <link rel="stylesheet"
+          href="~/css/customer-create-support-ticket.css"
+          asp-append-version="true" />
 }
+
 
 <div class="support-page">
 
-    <div class="support-container">
+    <!-- PAGE HEADER -->
+    <div class="support-header">
 
-        <!-- Header -->
-
-        <div class="support-header">
-
+        <div>
             <h2>Create Support Ticket</h2>
 
             <p>
-                Having an issue with your order?
-                Tell us about it and our support team will help you.
+                Need help with your order? Let us know what happened
+                and our support team will assist you.
             </p>
-
         </div>
 
-        <!-- Success Message -->
-        @if (TempData["Success"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show">
+    </div>
 
-                <i class="bi bi-check-circle me-2"></i>
 
-                @TempData["Success"]
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
-                </button>
+            <i class="bi bi-check-circle me-2"></i>
 
-            </div>
-        }
+            @TempData["Success"]
 
-        <!-- Error Message -->
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger alert-dismissible fade show">
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
 
-                <i class="bi bi-exclamation-circle me-2"></i>
-
-                @TempData["Error"]
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="alert">
-                </button>
-
-            </div>
-        }
-
-        <!-- Validation Summary -->
-
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger mb-3">
         </div>
+    }
 
-        <div class="support-card">
 
-            <div class="support-card-title">
+    <!-- ERROR MESSAGE -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
 
-                <div class="support-icon">
-                    <i class="bi bi-headset"></i>
+            <i class="bi bi-exclamation-circle me-2"></i>
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- VALIDATION SUMMARY -->
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3">
+    </div>
+
+
+    <!-- MAIN LAYOUT -->
+    <div class="support-layout">
+
+
+        <!-- LEFT SECTION -->
+        <div class="support-sidebar">
+
+            <div class="sidebar-content">
+
+                <span class="sidebar-label">
+                    CUSTOMER SUPPORT
+                </span>
+
+                <h3>
+                    How can we help you today?
+                </h3>
+
+                <p>
+                    We understand that sometimes things don't go as
+                    expected. Submit your issue and our team will
+                    work to resolve it as quickly as possible.
+                </p>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <!-- SUPPORT OPTIONS -->
+                <div class="support-feature">
+
+                    <i class="bi bi-receipt"></i>
+
+                    <div>
+                        <h5>Order Assistance</h5>
+                        <p>Get help with your order-related problems.</p>
+                    </div>
+
                 </div>
+
+
+                <div class="support-feature">
+
+                    <i class="bi bi-credit-card"></i>
+
+                    <div>
+                        <h5>Payment Assistance</h5>
+                        <p>Resolve payment and refund-related issues.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="support-feature">
+
+                    <i class="bi bi-truck"></i>
+
+                    <div>
+                        <h5>Pickup & Delivery</h5>
+                        <p>Get assistance with pickup and delivery.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="support-feature">
+
+                    <i class="bi bi-headset"></i>
+
+                    <div>
+                        <h5>Direct Communication</h5>
+                        <p>Chat directly with our support team.</p>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BOTTOM MESSAGE -->
+            <div class="sidebar-footer">
+
+                <i class="bi bi-shield-check"></i>
+
+                <span>
+                    Your satisfaction is our priority.
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT FORM SECTION -->
+        <div class="support-form-section">
+
+
+            <!-- FORM HEADER -->
+            <div class="form-header">
 
                 <div>
-                    <h4>Tell us about your issue</h4>
-                    <span>Fill in the details below</span>
+                    <h4>Submit Your Request</h4>
+
+                    <p>
+                        Please provide the details of your issue.
+                    </p>
                 </div>
+
+                <span class="required-text">
+                    * Required
+                </span>
 
             </div>
 
+
+
+            <!-- FORM -->
             <form asp-area="Customer"
                   asp-controller="CustomerSupport"
                   asp-action="CreateSupportTicket"
@@ -286,41 +196,43 @@
 
                 @Html.AntiForgeryToken()
 
-                <!-- Order ID -->
 
-                <div class="mb-4">
+                <!-- ORDER ID -->
+                <div class="form-group">
 
-                    <label asp-for="OrderId" class="form-label">
-                        Order ID <span class="text-danger">*</span>
+                    <label asp-for="OrderId">
+                        Order ID <span>*</span>
                     </label>
 
                     <input asp-for="OrderId"
-                           class="form-control"
                            type="number"
                            min="1"
+                           class="form-control"
                            placeholder="Enter your order ID" />
 
                     <span asp-validation-for="OrderId"
                           class="validation-message">
                     </span>
 
-                    <div class="form-text">
-                        Enter the order ID for which you need support.
-                    </div>
+                    <small>
+                        Enter the order ID for which you need assistance.
+                    </small>
 
                 </div>
 
-                <!-- Category -->
 
-                <div class="mb-4">
 
-                    <label asp-for="Category" class="form-label">
-                        Support Category <span class="text-danger">*</span>
+                <!-- CATEGORY -->
+                <div class="form-group">
+
+                    <label asp-for="Category">
+                        Support Category <span>*</span>
                     </label>
 
-                    <select asp-for="Category" class="form-select">
+                    <select asp-for="Category"
+                            class="form-select">
 
-                        <option value="">Select support category</option>
+                        <option value="">Select a category</option>
 
                         <option value="1">Order Issue</option>
 
@@ -344,17 +256,18 @@
 
                 </div>
 
-                <!-- Subject -->
 
-                <div class="mb-4">
 
-                    <label asp-for="Subject" class="form-label">
-                        Subject <span class="text-danger">*</span>
+                <!-- SUBJECT -->
+                <div class="form-group">
+
+                    <label asp-for="Subject">
+                        Subject <span>*</span>
                     </label>
 
                     <input asp-for="Subject"
                            class="form-control"
-                           placeholder="Example: My order has not been delivered" />
+                           placeholder="Briefly describe your issue" />
 
                     <span asp-validation-for="Subject"
                           class="validation-message">
@@ -362,55 +275,61 @@
 
                 </div>
 
-                <!-- Description -->
 
-                <div class="mb-4">
 
-                    <label asp-for="Description" class="form-label">
-                        Describe Your Issue <span class="text-danger">*</span>
+                <!-- DESCRIPTION -->
+                <div class="form-group">
+
+                    <label asp-for="Description">
+                        Describe Your Issue <span>*</span>
                     </label>
 
                     <textarea asp-for="Description"
-                              class="form-control"
-                              placeholder="Explain your issue in detail...">
-                    </textarea>
+                              class="form-control description-input"
+                              placeholder="Please explain your issue in detail..."></textarea>
 
                     <span asp-validation-for="Description"
                           class="validation-message">
                     </span>
 
-                    <div class="form-text">
+                    <small>
                         Maximum 2000 characters.
-                    </div>
+                    </small>
 
                 </div>
 
-                <!-- Information -->
 
-                <div class="support-info">
+
+                <!-- INFORMATION -->
+                <div class="support-notice">
 
                     <i class="bi bi-info-circle"></i>
 
                     <p>
-                        After submitting your ticket, our support team
-                        will review your issue. You can then communicate
-                        with our support team through the ticket chat.
+                        Once submitted, our support team will review
+                        your request. You can communicate with the
+                        support team through the ticket chat.
                     </p>
 
                 </div>
 
-                <!-- Buttons -->
 
-                <div class="support-actions">
+
+                <!-- BUTTONS -->
+                <div class="form-actions">
 
                     <a asp-area="Customer"
                        asp-controller="Dashboard"
                        asp-action="Index"
-                       class="btn-cancel">
+                       class="cancel-btn">
+
                         Cancel
+
                     </a>
 
-                    <button type="submit" class="btn-submit">
+
+                    <button type="submit"
+                            class="submit-btn">
 
                         <i class="bi bi-send me-2"></i>
 
@@ -420,6 +339,7 @@
 
                 </div>
 
+
             </form>
 
         </div>
@@ -427,6 +347,7 @@
     </div>
 
 </div>
+
 
 @section Scripts {
 

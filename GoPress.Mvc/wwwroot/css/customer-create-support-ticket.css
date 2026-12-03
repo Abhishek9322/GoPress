@@ -1,0 +1,498 @@
+﻿/* =========================================================
+   SUPPORT PAGE
+   ========================================================= */
+
+.support-page {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 25px 30px 50px;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.support-header {
+    margin-bottom: 28px;
+}
+
+    .support-header h2 {
+        font-size: 30px;
+        font-weight: 700;
+        color: #222;
+        margin: 0 0 7px;
+    }
+
+    .support-header p {
+        font-size: 14px;
+        color: #777;
+        margin: 0;
+    }
+
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.support-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 25px;
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   LEFT SIDEBAR
+   ========================================================= */
+
+.support-sidebar {
+    background: #383838;
+    color: #fff;
+    border-radius: 22px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 650px;
+}
+
+.sidebar-content {
+    width: 100%;
+}
+
+
+/* =========================================================
+   SIDEBAR HEADER
+   ========================================================= */
+
+.sidebar-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+.support-sidebar h3 {
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 22px 0 13px;
+    color: #fff;
+}
+
+.support-sidebar > div > p {
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
+.sidebar-divider {
+    height: 1px;
+    background: #444;
+    margin: 30px 0;
+}
+
+
+/* =========================================================
+   SUPPORT FEATURES
+   ========================================================= */
+
+.support-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 26px;
+}
+
+    .support-feature > i {
+        font-size: 20px;
+        color: #ddd;
+        margin-top: 2px;
+    }
+
+    .support-feature h5 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        margin: 0 0 5px;
+    }
+
+    .support-feature p {
+        font-size: 12px;
+        color: #aaa;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+
+/* =========================================================
+   SIDEBAR FOOTER
+   ========================================================= */
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 22px;
+    border-top: 1px solid #444;
+    color: #bbb;
+    font-size: 12px;
+}
+
+    .sidebar-footer i {
+        font-size: 18px;
+        color: #fff;
+    }
+
+
+/* =========================================================
+   RIGHT FORM SECTION
+   ========================================================= */
+
+.support-form-section {
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 22px;
+    padding: 30px 35px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+    min-width: 0;
+}
+
+
+/* =========================================================
+   FORM HEADER
+   ========================================================= */
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+    .form-header h4 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #222;
+        margin: 0 0 6px;
+    }
+
+    .form-header p {
+        font-size: 13px;
+        color: #888;
+        margin: 0;
+    }
+
+.required-text {
+    font-size: 11px;
+    color: #888;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   FORM GROUP
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+    .form-group label {
+        display: block;
+        color: #333;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+        .form-group label span {
+            color: #dc3545;
+        }
+
+
+/* =========================================================
+   INPUT FIELDS
+   ========================================================= */
+
+.support-form-section .form-control,
+.support-form-section .form-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #333;
+    font-size: 13px;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+    .support-form-section .form-control::placeholder {
+        color: #aaa;
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+   INPUT FOCUS
+   ========================================================= */
+
+    .support-form-section .form-control:focus,
+    .support-form-section .form-select:focus {
+        border-color: #555;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(34, 34, 34, 0.06);
+    }
+
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.support-form-section .description-input {
+    min-height: 155px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   HELP TEXT
+   ========================================================= */
+
+.support-form-section .form-group small {
+    display: block;
+    font-size: 11px;
+    color: #999;
+    margin-top: 7px;
+}
+
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.support-page .validation-message {
+    display: block;
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+   SUPPORT NOTICE
+   ========================================================= */
+
+.support-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #f7f7f7;
+    border-radius: 10px;
+    border-left: 3px solid #222;
+    margin-top: 25px;
+}
+
+    .support-notice i {
+        color: #333;
+        font-size: 17px;
+        margin-top: 2px;
+    }
+
+    .support-notice p {
+        color: #666;
+        font-size: 12px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+
+/* =========================================================
+   FORM ACTIONS
+   ========================================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+   ========================================================= */
+
+.cancel-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 25px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #fff;
+    color: #444;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+    .cancel-btn:hover {
+        background: #f5f5f5;
+        color: #222;
+    }
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+.submit-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 26px;
+    border: 1px solid #222;
+    border-radius: 9px;
+    background: #222;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .submit-btn:hover {
+        background: #000;
+        border-color: #000;
+        color: #fff;
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+
+/* =========================================================
+   ALERT MESSAGES
+   ========================================================= */
+
+.support-page .alert {
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .support-layout {
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .support-sidebar {
+        padding: 22px;
+    }
+
+    .support-form-section {
+        padding: 25px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .support-page {
+        padding: 20px 15px 40px;
+    }
+
+    .support-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .support-sidebar {
+        min-height: auto;
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    .support-page {
+        padding: 18px 12px 30px;
+    }
+
+    .support-header h2 {
+        font-size: 24px;
+    }
+
+    .support-header p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .support-sidebar {
+        padding: 23px;
+        border-radius: 17px;
+    }
+
+        .support-sidebar h3 {
+            font-size: 22px;
+        }
+
+    .support-form-section {
+        padding: 20px 16px;
+        border-radius: 17px;
+    }
+
+    .form-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .form-header h4 {
+            font-size: 18px;
+        }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cancel-btn,
+    .submit-btn {
+        width: 100%;
+    }
+}
