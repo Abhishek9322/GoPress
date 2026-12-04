@@ -34,7 +34,7 @@ namespace GoPress.Mvc.Areas.Customer.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> GetUpdateCustomerProfile()
+        public async Task<IActionResult> GetUpdateCustomerProfile() 
         {
             var response = await _apiService.GetAsync<Response<CustomerProfileViewModel>>(
                 "api/Customer/Profiles/Get-Profile"

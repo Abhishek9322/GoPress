@@ -1,0 +1,309 @@
+﻿
+@model List<GoPress.Mvc.Areas.Customer.Models.SupportTicketViewModel>
+
+@{
+    ViewData["Title"] = "Customer Support Tickets";
+    Layout = "_Layout";
+}
+
+@section Styles
+{
+    <link rel="stylesheet"
+          href="~/css/Customer-AllSupportTicket.css"
+          asp-append-version="true" />
+}
+
+<div class="tickets-page">
+
+    <!-- PAGE HEADER -->
+    <div class="tickets-header">
+
+        <div class="tickets-header-content">
+
+            <div class="tickets-header-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h2>Customer Support Tickets</h2>
+                <p>Manage and monitor all customer support requests.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert-message success-message">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+
+
+    <!-- ERROR MESSAGE -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert-message error-message">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+
+    <!-- EMPTY STATE -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="tickets-empty-state">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+
+            <h3>No Support Tickets Found</h3>
+
+            <p>There are currently no customer support tickets available.</p>
+
+        </div>
+    }
+    else
+    {
+        <!-- SUMMARY -->
+        <div class="tickets-summary">
+
+            <div>
+                <span class="summary-label">Total Support Tickets</span>
+                <strong>@Model.Count</strong>
+            </div>
+
+            <div class="summary-description">
+                <i class="fa-solid fa-headset"></i>
+                Customer Support Requests
+            </div>
+
+        </div>
+
+
+        <!-- TICKET TABLE -->
+        <div class="tickets-table-container">
+
+            <table class="tickets-table">
+
+                <thead>
+                    <tr>
+                        <th>Ticket</th>
+                        <th>Order ID</th>
+                        <th>Subject</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Created Date</th>
+                        <th>Assigned Admin</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var ticket in Model)
+                    {
+                        var statusText = ticket.Status.ToString();
+                        var priorityText = ticket.Priority.ToString();
+                        var categoryText = ticket.Category.ToString();
+
+                        var statusClass = statusText.ToLower().Replace(" ", "");
+                        var priorityClass = priorityText.ToLower().Replace(" ", "");
+
+                        <tr>
+
+                            <!-- TICKET NUMBER -->
+                            <td>
+                                <div class="ticket-number">
+
+                                    <i class="fa-solid fa-ticket"></i>
+
+                                    @(string.IsNullOrWhiteSpace(ticket.TicketNumber)
+                                                                ? $"#{ticket.Id}"
+                                                                : ticket.TicketNumber)
+
+                                </div>
+                            </td>
+
+
+                            <!-- ORDER ID -->
+                            <td>
+                                <div class="order-id">
+                                    <span>#</span>@ticket.OrderId
+                                </div>
+                            </td>
+
+
+                            <!-- SUBJECT -->
+                            <td>
+                                <div class="subject-info">
+
+                                    <strong>@ticket.Subject</strong>
+
+                                    <span>
+                                        @(ticket.Description?.Length > 45
+                                                                        ? ticket.Description.Substring(0, 45) + "..."
+                                                                        : ticket.Description)
+                            </span>
+
+                                </div>
+                            </td>
+
+
+                            <!-- CATEGORY -->
+                            <td>
+                                <span class="category-badge">
+
+                                    <i class="fa-solid fa-folder"></i>
+
+                                    @categoryText
+
+                                </span>
+                            </td>
+
+
+                            <!-- PRIORITY -->
+                            <td>
+
+                                <span class="priority-badge @priorityClass">
+
+                            @if (priorityText.Equals("High", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    }
+                                    else if (priorityText.Equals("Medium", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-minus"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-arrow-down"></i>
+                                    }
+
+                                    @priorityText
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- STATUS -->
+                            <td>
+
+                                <span class="status-badge @statusClass">
+
+                                    @if (statusText.Equals("Open", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-regular fa-clock"></i>
+                                    }
+                                    else if (statusText.Equals("InProgress", StringComparison.OrdinalIgnoreCase)
+                                    || statusText.Equals("In Progress", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-spinner"></i>
+                                    }
+                                    else if (statusText.Equals("Resolved", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-circle-check"></i>
+                                    }
+                                    else if (statusText.Equals("Closed", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-lock"></i>
+                                    }
+                                    else if (statusText.Equals("Rejected", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <i class="fa-solid fa-circle-xmark"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-circle-info"></i>
+                                    }
+
+                                    @statusText
+
+                                </span>
+
+                            </td>
+
+
+                            <!-- CREATED DATE -->
+                            <td>
+                                <div class="date-info">
+
+                                    <strong>
+                                        @ticket.CreatedAt.ToString("dd MMM yyyy")
+                                    </strong>
+
+                                    <span>
+                                        @ticket.CreatedAt.ToString("hh:mm tt")
+                                    </span>
+
+                                </div>
+                            </td>
+
+
+                            <!-- ASSIGNED ADMIN -->
+                            <td>
+
+                                @if (ticket.AssignedAdminId.HasValue)
+                                {
+                                    <div class="assigned-admin">
+
+                                        <div class="admin-avatar">
+                                            <i class="fa-solid fa-user-shield"></i>
+                                        </div>
+
+                                        <span>
+                                            Admin #@ticket.AssignedAdminId
+                                        </span>
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="not-assigned">
+
+                                        <i class="fa-solid fa-minus"></i>
+
+                                        Not Assigned
+
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <!-- ACTION -->
+                            <td>
+
+                                <a asp-area="Admin"
+                                   asp-controller="AdminSupport"
+                                   asp-action="GetSupportTicketDetails"
+                                   asp-route-ticketId="@ticket.Id"
+                                   class="view-ticket-btn">
+
+                                    <i class="fa-solid fa-eye"></i>
+
+                                    View
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>
