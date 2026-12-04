@@ -74,9 +74,24 @@ namespace GoPress.Mvc.Areas.Customer.Controllers
             return View(response.Data);
         }
 
-        //get all tickets for customer  
+      
 
+        [HttpGet]
+        public async Task<IActionResult> GetCustomerSupportTicketDetails(int ticketId)
+        {
+            var response = await _apiService.GetAsync<Response<SupportTicketViewModel>>
+                (
+                $"api/customer/Support/{ticketId}/Get-byId"
+                );
+            if (response == null || !response.Succeeded)
+            {
+                TempData["Error"] = response?.Message ?? "Unable to retrieve support tickets. Please try again.";
+                return View(new SupportTicketViewModel());
+            }
 
+            TempData["Success"] = "Support tickets retrieved successfully.";
+            return View(response.Data);
+        }
 
         //update ticket status  
     }

@@ -25,7 +25,7 @@ namespace GoPress.Api.Controllers.Support
         [HttpPost("Create-Ticket")]
         public async Task<IActionResult> CreateSupportTicket(CreateSupportTicketDto request)
         {
-            var currentUser= User.GetCurrentUser();
+            var currentUser = User.GetCurrentUser();
 
             var response = await _mediator.Send(new CreateSupportTicketCommand
             {
@@ -33,7 +33,7 @@ namespace GoPress.Api.Controllers.Support
                 Ticket = request
             });
 
-            if(!response.Succeeded)
+            if (!response.Succeeded)
             {
                 return BadRequest(response);
             }
@@ -44,9 +44,9 @@ namespace GoPress.Api.Controllers.Support
         [HttpGet("Get-All-Tickets")]
         public async Task<IActionResult> GetAllCustomerTickets()
         {
-            var currentUser = User.GetCurrentUser();    
+            var currentUser = User.GetCurrentUser();
 
-            var response=await _mediator.Send(new GetCustomerSupportTicketsQuery
+            var response = await _mediator.Send(new GetCustomerSupportTicketsQuery
             {
                 CustomerId = currentUser.UserId
             });
@@ -54,7 +54,7 @@ namespace GoPress.Api.Controllers.Support
             return Ok(response);
         }
 
-        [HttpGet("Get-byId")]
+        [HttpGet("{ticketId}/Get-byId")]
         public async Task<IActionResult> GetCustomerTicketById(int ticketId)
         {
             var currentUser=User.GetCurrentUser();
