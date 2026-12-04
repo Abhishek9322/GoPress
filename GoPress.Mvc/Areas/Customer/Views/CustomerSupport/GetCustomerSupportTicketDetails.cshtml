@@ -1,0 +1,805 @@
+﻿@model GoPress.Mvc.Areas.Customer.Models.SupportTicketViewModel
+
+@{
+    ViewData["Title"] = "Support Ticket Details";
+    Layout = "_Layout";
+
+    var statusText = Model.Status.ToString();
+    var priorityText = Model.Priority.ToString();
+    var categoryText = Model.Category.ToString();
+
+    var statusClass = statusText.Replace(" ", "").ToLowerInvariant();
+    var priorityClass = priorityText.Replace(" ", "").ToLowerInvariant();
+
+    var ticketNumber = string.IsNullOrWhiteSpace(Model.TicketNumber)
+        ? $"#{Model.Id}"
+        : Model.TicketNumber;
+}
+
+@section Styles
+{
+    <link rel="stylesheet"
+          href="~/css/Customer-SupportTicketDetails.css"
+          asp-append-version="true" />
+}
+
+<div class="sd-page">
+
+    <!-- PAGE HEADER -->
+
+    <header class="sd-topbar">
+
+        <div class="sd-heading">
+
+            <div class="sd-heading-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+
+                <div class="sd-eyebrow">
+                    GOPRESS / ADMIN / SUPPORT
+                </div>
+
+                <h1>
+                    Support Ticket
+                    <span>#@Model.Id</span>
+                </h1>
+
+                <p>
+                    Review customer support requests, ticket information and resolution details.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-area="Customer"
+           asp-controller="CustomerSupport"
+           asp-action="GetAllCustomerSupportTicket"
+           class="sd-back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to tickets
+
+        </a>
+
+    </header>
+
+
+    <!-- TICKET SUMMARY -->
+
+    <section class="sd-summary">
+
+        <div class="sd-summary-main">
+
+            <div class="sd-ticket-mark">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+
+            <div class="sd-summary-number">
+
+                <span>TICKET NUMBER</span>
+
+                <strong>@ticketNumber</strong>
+
+            </div>
+
+            <div class="sd-summary-separator"></div>
+
+            <div class="sd-summary-date">
+
+                <span>
+                    <i class="fa-regular fa-calendar"></i>
+                    CREATED DATE
+                </span>
+
+                <strong>
+                    @Model.CreatedAt.ToString("dd MMM yyyy")
+                </strong>
+
+                <small>
+                    @Model.CreatedAt.ToString("hh:mm tt")
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="sd-summary-total">
+
+            <span>TICKET STATUS</span>
+
+            <span class="sd-status @statusClass">
+
+                <i class="fa-solid fa-circle"></i>
+
+                @statusText
+
+            </span>
+
+            <small class="sd-summary-priority">
+                Priority: @priorityText
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="sd-layout">
+
+
+        <!-- LEFT COLUMN -->
+
+        <main class="sd-main-column">
+
+
+            <!-- TICKET INFORMATION -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-cyan">
+                        <i class="fa-solid fa-file-circle-question"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Ticket Information</h2>
+
+                        <p>Customer complaint and support request details</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-ticket-content">
+
+                    <!-- SUBJECT -->
+
+                    <div class="sd-info-block">
+
+                        <span class="sd-label">
+                            TICKET SUBJECT
+                        </span>
+
+                        <h3>
+                            @Model.Subject
+                        </h3>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="sd-info-block">
+
+                        <span class="sd-label">
+                            DESCRIPTION
+                        </span>
+
+                        <div class="sd-description">
+
+                            <i class="fa-solid fa-quote-left"></i>
+
+                            <p>
+                                @Model.Description
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="sd-info-grid">
+
+                        <div class="sd-info-item">
+
+                            <span class="sd-label">
+                                CATEGORY
+                            </span>
+
+                            <span class="sd-category-badge">
+
+                                <i class="fa-solid fa-folder"></i>
+
+                                @categoryText
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- PRIORITY -->
+
+                        <div class="sd-info-item">
+
+                            <span class="sd-label">
+                                PRIORITY
+                            </span>
+
+                            <span class="sd-priority-badge @priorityClass">
+
+                                @if (priorityText.Equals("High", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                }
+                                else if (priorityText.Equals("Medium", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <i class="fa-solid fa-minus"></i>
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                }
+
+                                @priorityText
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="sd-info-item">
+
+                            <span class="sd-label">
+                                CURRENT STATUS
+                            </span>
+
+                            <span class="sd-status @statusClass">
+
+                                <i class="fa-solid fa-circle"></i>
+
+                                @statusText
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDER INFORMATION -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-blue">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Related Order Information</h2>
+
+                        <p>Order associated with this support ticket</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-order-content">
+
+                    <div class="sd-order-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <div class="sd-order-details">
+
+                        <span class="sd-label">
+                            ORDER ID
+                        </span>
+
+                        <strong>
+                            #@Model.OrderId
+                        </strong>
+
+                        <small>
+                            Related customer order
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RESOLUTION INFORMATION -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-purple">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Resolution Information</h2>
+
+                        <p>Ticket resolution and closure details</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-resolution-grid">
+
+
+                    <!-- CREATED -->
+
+                    <div class="sd-resolution-item">
+
+                        <div class="sd-resolution-icon sd-created-icon">
+
+                            <i class="fa-solid fa-calendar-plus"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="sd-label">
+                                CREATED AT
+                            </span>
+
+                            <strong>
+                                @Model.CreatedAt.ToString("dd MMM yyyy")
+                            </strong>
+
+                            <small>
+                                @Model.CreatedAt.ToString("hh:mm tt")
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESOLVED -->
+
+                    <div class="sd-resolution-item">
+
+                        <div class="sd-resolution-icon sd-resolved-icon">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="sd-label">
+                                RESOLVED AT
+                            </span>
+
+                            @if (Model.ResolvedAt.HasValue)
+                            {
+                                <strong>
+                                    @Model.ResolvedAt.Value.ToString("dd MMM yyyy")
+                                </strong>
+
+                                <small>
+                                    @Model.ResolvedAt.Value.ToString("hh:mm tt")
+                                </small>
+                            }
+                            else
+                            {
+                                <strong class="sd-pending-text">
+                                    Not Resolved
+                                </strong>
+
+                                <small>
+                                    Awaiting resolution
+                                </small>
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CLOSED -->
+
+                    <div class="sd-resolution-item">
+
+                        <div class="sd-resolution-icon sd-closed-icon">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="sd-label">
+                                CLOSED AT
+                            </span>
+
+                            @if (Model.ClosedAt.HasValue)
+                            {
+                                <strong>
+                                    @Model.ClosedAt.Value.ToString("dd MMM yyyy")
+                                </strong>
+
+                                <small>
+                                    @Model.ClosedAt.Value.ToString("hh:mm tt")
+                                </small>
+                            }
+                            else
+                            {
+                                <strong class="sd-pending-text">
+                                    Not Closed
+                                </strong>
+
+                                <small>
+                                    Ticket is still active
+                                </small>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <aside class="sd-side-column">
+
+
+            <!-- TICKET OVERVIEW -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-cyan">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Ticket Overview</h2>
+
+                        <p>Support ticket summary</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-overview">
+
+                    <div class="sd-overview-item">
+
+                        <span>
+                            Ticket ID
+                        </span>
+
+                        <strong>
+                            #@Model.Id
+                        </strong>
+
+                    </div>
+
+
+                    <div class="sd-overview-item">
+
+                        <span>
+                            Order ID
+                        </span>
+
+                        <strong>
+                            #@Model.OrderId
+                        </strong>
+
+                    </div>
+
+
+                    <div class="sd-overview-item">
+
+                        <span>
+                            Category
+                        </span>
+
+                        <strong>
+                            @categoryText
+                        </strong>
+
+                    </div>
+
+
+                    <div class="sd-overview-item">
+
+                        <span>
+                            Priority
+                        </span>
+
+                        <strong>
+                            @priorityText
+                        </strong>
+
+                    </div>
+
+
+                    <div class="sd-overview-item">
+
+                        <span>
+                            Status
+                        </span>
+
+                        <strong>
+                            @statusText
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ASSIGNED ADMIN -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-blue">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Admin Assignment</h2>
+
+                        <p>Ticket handling information</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-admin-content">
+
+                    @if (Model.AssignedAdminId.HasValue)
+                    {
+                        <div class="sd-admin-avatar">
+
+                            <i class="fa-solid fa-user-shield"></i>
+
+                        </div>
+
+                        <div class="sd-admin-details">
+
+                            <span class="sd-label">
+                                ASSIGNED ADMIN
+                            </span>
+
+                            <strong>
+                                Admin #@Model.AssignedAdminId
+                            </strong>
+
+                            <small>
+                                Responsible for this ticket
+                            </small>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="sd-admin-avatar sd-unassigned-avatar">
+
+                            <i class="fa-solid fa-user-clock"></i>
+
+                        </div>
+
+                        <div class="sd-admin-details">
+
+                            <span class="sd-label">
+                                ADMIN ASSIGNMENT
+                            </span>
+
+                            <strong>
+                                Not Assigned
+                            </strong>
+
+                            <small>
+                                Waiting for admin assignment
+                            </small>
+
+                        </div>
+                    }
+
+                </div>
+
+            </section>
+
+
+            <!-- TICKET TIMELINE -->
+
+            <section class="sd-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-amber">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Ticket Timeline</h2>
+
+                        <p>Important ticket milestones</p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="sd-timeline">
+
+
+                    <!-- CREATED -->
+
+                    <div class="sd-timeline-item is-active">
+
+                        <span class="sd-timeline-marker">
+                            <i class="fa-solid fa-plus"></i>
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Ticket Created
+                            </strong>
+
+                            <span>
+                                @Model.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESOLVED -->
+
+                    <div class="sd-timeline-item @(Model.ResolvedAt.HasValue ? "is-active" : "")">
+
+                        <span class="sd-timeline-marker">
+
+                            @if (Model.ResolvedAt.HasValue)
+                            {
+                                <i class="fa-solid fa-check"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-clock"></i>
+                            }
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Ticket Resolved
+                            </strong>
+
+                            @if (Model.ResolvedAt.HasValue)
+                            {
+                                <span>
+                                    @Model.ResolvedAt.Value.ToString("dd MMM yyyy, hh:mm tt")
+                                </span>
+                            }
+                            else
+                            {
+                                <span>
+                                    Awaiting resolution
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CLOSED -->
+
+                    <div class="sd-timeline-item @(Model.ClosedAt.HasValue ? "is-active" : "")">
+
+                        <span class="sd-timeline-marker">
+
+                            @if (Model.ClosedAt.HasValue)
+                            {
+                                <i class="fa-solid fa-check"></i>
+                            }
+                            else
+                            {
+                                <i class="fa-solid fa-lock"></i>
+                            }
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Ticket Closed
+                            </strong>
+
+                            @if (Model.ClosedAt.HasValue)
+                            {
+                                <span>
+                                    @Model.ClosedAt.Value.ToString("dd MMM yyyy, hh:mm tt")
+                                </span>
+                            }
+                            else
+                            {
+                                <span>
+                                    Not closed yet
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TICKET INFORMATION CARD -->
+
+            <section class="sd-total-panel">
+
+                <div class="sd-total-icon">
+
+                    <i class="fa-solid fa-headset"></i>
+
+                </div>
+
+                <div class="sd-total-copy">
+
+                    <span>
+                        GOPRESS SUPPORT
+                    </span>
+
+                    <small>
+                        Customer Support Ticket
+                    </small>
+
+                </div>
+
+                <i class="fa-solid fa-shield-halved sd-shield-icon"></i>
+
+            </section>
+
+
+        </aside>
+
+    </div>
+
+</div>
