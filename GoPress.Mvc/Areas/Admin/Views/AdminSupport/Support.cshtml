@@ -1,0 +1,346 @@
+﻿@{
+    ViewData["Title"] = "Admin Support Center";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet"
+      href="~/css/admin-support.css"
+      asp-append-version="true" />
+
+<div class="admin-support-page">
+
+    <div class="admin-support-container">
+
+        <!-- HERO SECTION -->
+
+        <section class="admin-support-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    <i class="bi bi-shield-check"></i>
+                    GOPRESS ADMINISTRATION
+                </span>
+
+                <h1>Support Management Center</h1>
+
+                <p>
+                    Manage customer support requests, monitor complaints,
+                    track ticket activities, and ensure every issue
+                    across the GoPress platform receives proper attention.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a asp-area="Admin"
+                       asp-controller="AdminSupport"
+                       asp-action="GetAllAdminSupportTicket"
+                       class="hero-primary-btn">
+
+                        <i class="bi bi-ticket-detailed"></i>
+                        Manage All Tickets
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <i class="bi bi-headset"></i>
+            </div>
+
+            <div class="hero-bottom-info">
+
+                <span>
+                    <i class="bi bi-check-circle-fill"></i>
+                    Centralized Support Management
+                </span>
+
+                <span>
+                    <i class="bi bi-shield-lock-fill"></i>
+                    Admin Control Panel
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT OVERVIEW -->
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-subtitle">
+                        ADMINISTRATOR TOOLS
+                    </span>
+
+                    <h3>Support Overview</h3>
+
+                    <p>
+                        Everything you need to manage GoPress support operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- MANAGEMENT CARDS -->
+
+            <div class="row g-4">
+
+                <!-- ALL TICKETS -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="admin-info-card">
+
+                        <div class="card-icon icon-blue">
+                            <i class="bi bi-ticket-perforated"></i>
+                        </div>
+
+                        <h5>All Support Tickets</h5>
+
+                        <p>
+                            View and manage all support tickets submitted
+                            by customers. Review ticket details, complaints,
+                            descriptions and customer information.
+                        </p>
+
+                        <a asp-area="Admin"
+                           asp-controller="AdminSupport"
+                           asp-action="GetAllAdminSupportTicket"
+                           class="card-link">
+
+                            View All Tickets
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUSTOMER COMPLAINTS -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="admin-info-card">
+
+                        <div class="card-icon icon-orange">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+
+                        <h5>Customer Complaints</h5>
+
+                        <p>
+                            Review customer complaints related to orders,
+                            payments, shop owners, delivery partners and
+                            other platform-related problems.
+                        </p>
+
+                        <a asp-area="Admin"
+                           asp-controller="AdminSupport"
+                           asp-action="GetAllAdminSupportTicket"
+                           class="card-link">
+
+                            Review Complaints
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TICKET RESOLUTION -->
+
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="admin-info-card">
+
+                        <div class="card-icon icon-green">
+                            <i class="bi bi-clipboard-check"></i>
+                        </div>
+
+                        <h5>Ticket Resolution</h5>
+
+                        <p>
+                            Review support requests, investigate reported
+                            issues, communicate with customers and update
+                            ticket statuses after resolving problems.
+                        </p>
+
+                        <a asp-area="Admin"
+                           asp-controller="AdminSupport"
+                           asp-action="GetAllAdminSupportTicket"
+                           class="card-link">
+
+                            Manage Resolution
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN RESPONSIBILITIES -->
+
+        <section class="admin-responsibility-section">
+
+            <div class="responsibility-heading">
+
+                <i class="bi bi-person-workspace"></i>
+
+                <div>
+
+                    <h4>Administrator Responsibilities</h4>
+
+                    <p>
+                        Maintain a smooth and reliable support experience
+                        across the GoPress platform.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="responsibility-grid">
+
+                <div class="responsibility-item">
+
+                    <i class="bi bi-search"></i>
+
+                    <div>
+
+                        <h6>Review Requests</h6>
+
+                        <p>
+                            Examine customer issues and reported problems.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="responsibility-item">
+
+                    <i class="bi bi-chat-left-dots"></i>
+
+                    <div>
+
+                        <h6>Customer Communication</h6>
+
+                        <p>
+                            Communicate with customers regarding their tickets.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="responsibility-item">
+
+                    <i class="bi bi-arrow-repeat"></i>
+
+                    <div>
+
+                        <h6>Update Ticket Status</h6>
+
+                        <p>
+                            Track progress and update ticket resolution status.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="responsibility-item">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    <div>
+
+                        <h6>Maintain Service Quality</h6>
+
+                        <p>
+                            Ensure customer issues are handled properly.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT ACTION -->
+
+        <section class="admin-action-card">
+
+            <i class="bi bi-headset action-icon"></i>
+
+            <div class="action-content">
+
+                <h4>Ready to Manage Support Requests?</h4>
+
+                <p>
+                    Access the centralized ticket management system
+                    to review customer issues, investigate complaints
+                    and manage support requests.
+                </p>
+
+            </div>
+
+            <div class="action-button-wrapper">
+
+                <a asp-area="Admin"
+                   asp-controller="AdminSupport"
+                   asp-action="GetAllAdminSupportTicket"
+                   class="admin-manage-btn">
+
+                    <i class="bi bi-arrow-up-right-square"></i>
+                    Open Ticket Dashboard
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="admin-support-footer">
+
+            <p>
+                <i class="bi bi-shield-check"></i>
+                GoPress Admin Support Management
+                <span>•</span>
+                Centralized Platform Assistance
+            </p>
+
+        </footer>
+
+    </div>
+
+</div>
