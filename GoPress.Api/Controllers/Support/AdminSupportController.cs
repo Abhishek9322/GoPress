@@ -31,6 +31,17 @@ namespace GoPress.Api.Controllers.Support
             return Ok(response);
         }
 
+        //get details of ticket
+
+        [HttpGet]
+        public async Task<IActionResult> GetTicketDetails()
+        {
+
+            return Ok();
+        }
+
+        //===============
+
         [HttpGet("Get-Tickets-By-Status")]
         public async Task<IActionResult> GetTicketByStatus([FromQuery] SupportTicketStatusEnum support)
         {
