@@ -28,6 +28,8 @@ namespace GoPress.Application.Interfaces.Repositories
         Task<List<SupportTicket>> GetAllSupportTicketAsync();
         Task<SupportTicket?> GetCustomerTicketByIdAsync(int customerId, int ticketId);
 
+        Task<SupportTicket?> GetSupportTicketByidAdmin(int adminId,int ticketId);
+
         Task<List<SupportTicket>> GetByStatusAsyns(SupportTicketStatusEnum status);
 
         Task UpdateAsync(SupportTicket ticket);
