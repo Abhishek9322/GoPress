@@ -1,4 +1,5 @@
-﻿using GoPress.Application.Features.Support.CreateSupportTicket.Command;
+﻿using GoPress.Api.Extensions;
+using GoPress.Application.Features.Support.CreateSupportTicket.Command;
 using GoPress.Application.Features.Support.CreateSupportTicket.CommandHandler;
 using GoPress.Application.Features.Support.GetSupportTicket.Queries;
 using GoPress.Domain.Enums;
@@ -33,11 +34,25 @@ namespace GoPress.Api.Controllers.Support
 
         //get details of ticket
 
-        [HttpGet]
-        public async Task<IActionResult> GetTicketDetails()
+        [HttpGet("{ticketId}/Ticket-Details")]
+        public async Task<IActionResult> GetTicketDetails(int ticketId)
         {
+            var currentUser = User.GetCurrentUser();
 
-            return Ok();
+            var response = await _mediator.Send(new GetSingleSupportTciketByAdminQuery
+            {
+                adminId = currentUser.UserId,
+                ticketId = ticketId
+            });
+
+            if (response.Data == null)
+            {
+                return BadRequest(response);
+            }
+
+            return Ok(response);
+
+
         }
 
         //===============
