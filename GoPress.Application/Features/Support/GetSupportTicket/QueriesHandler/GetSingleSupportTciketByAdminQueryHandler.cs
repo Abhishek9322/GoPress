@@ -28,7 +28,7 @@ namespace GoPress.Application.Features.Support.GetSupportTicket.QueriesHandler
                 request.adminId,
                 request.ticketId);
 
-            var ticket=await _supportTicketRepository.GetSupportTicketByidAdmin(request.ticketId,request.adminId);
+            var ticket=await _supportTicketRepository.GetSupportTicketByidAdmin(request.adminId,request.ticketId);
             if (ticket == null)
             {
 

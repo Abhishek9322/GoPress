@@ -1,6 +1,6 @@
 ﻿namespace GoPress.Mvc.Areas.Admin.Models
 {
-    public enum SupportTicketStatusEnum
+    public enum SupportTicketStatusEnumViewModel
     {
         Open = 1,
         InProgress = 2,
