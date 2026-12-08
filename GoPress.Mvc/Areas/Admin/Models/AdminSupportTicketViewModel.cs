@@ -32,7 +32,7 @@ namespace GoPress.Mvc.Areas.Admin.Models
         public SupportCategoryEnum Category { get; set; }
 
         [Display(Name = "Status")]
-        public SupportTicketStatusEnum Status { get; set; }
+        public SupportTicketStatusEnumViewModel Status { get; set; }
 
         [Display(Name = "Priority")]
         public SupportPriorityEnum Priority { get; set; }

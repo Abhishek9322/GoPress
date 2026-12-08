@@ -118,13 +118,16 @@ namespace GoPress.Infrastructure.Repositories
                 .AsNoTracking()
                 .FirstOrDefaultAsync();
         }
-        public async Task<SupportTicket?> GetSupportTicketByidAdmin(int adminId,int ticketId)
+
+        //
+        public async Task<SupportTicket?> GetSupportTicketByidAdmin(int adminId, int ticketId)
         {
             return await _context.SupportTickets
                 .Include(x => x.Order)
                 .Include(x => x.AssignedAdmin)
-                .Where(x => x.Id == ticketId &&x.AssignedAdminId==adminId
-                       && !x.IsDeleted)
+                .Where(x => x.Id == ticketId
+                            && x.AssignedAdminId == adminId
+                            && !x.IsDeleted)
                 .AsNoTracking()
                 .FirstOrDefaultAsync();
         }
