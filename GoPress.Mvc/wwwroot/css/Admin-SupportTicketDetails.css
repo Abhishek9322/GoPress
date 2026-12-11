@@ -1,43 +1,30 @@
 ﻿/* =========================================================
    GOPRESS ADMIN - SUPPORT TICKET DETAILS
-========================================================= */
-
-:root {
-    --sd-primary: #2563eb;
-    --sd-primary-dark: #1d4ed8;
-    --sd-cyan: #0891b2;
-    --sd-blue: #2563eb;
-    --sd-purple: #7c3aed;
-    --sd-amber: #d97706;
-    --sd-bg: #f4f7fb;
-    --sd-white: #ffffff;
-    --sd-text: #172033;
-    --sd-muted: #64748b;
-    --sd-light: #94a3b8;
-    --sd-border: #e5eaf1;
-    --sd-soft-bg: #f8fafc;
-    --sd-green: #16a34a;
-    --sd-red: #dc2626;
-    --sd-orange: #ea580c;
-    --sd-radius: 14px;
-    --sd-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
-}
-
-
-/* =========================================================
-   PAGE
+   Compact dashboard styling matched to Admin Order Details
+   Cyan / blue palette preserved
 ========================================================= */
 
 .sd-page {
-    width: 100%;
+    --sd-cyan: #1597d0;
+    --sd-cyan-bright: #22c7e8;
+    --sd-ink: #111827;
+    --sd-text: #374151;
+    --sd-muted: #8b95a5;
+    --sd-border: #e5eaf0;
+    --sd-surface: #ffffff;
+    --sd-soft: #f7fafc;
+    width: min(1500px, 100%);
     min-height: 100vh;
-    padding: 30px;
-    background: var(--sd-bg);
+    margin: 0 auto;
+    padding: 22px 24px 30px;
     color: var(--sd-text);
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-family: inherit;
+    font-size: 13px;
 }
 
-    .sd-page * {
+    .sd-page *,
+    .sd-page *::before,
+    .sd-page *::after {
         box-sizing: border-box;
     }
 
@@ -48,185 +35,186 @@
         margin-top: 0;
     }
 
-
 /* =========================================================
-   PAGE HEADER
+   HEADER
 ========================================================= */
 
-.sd-topbar {
+.sd-topbar,
+.sd-heading,
+.sd-summary,
+.sd-summary-main,
+.sd-panel-heading,
+.sd-admin-content,
+.sd-order-content,
+.sd-resolution-item,
+.sd-timeline-item,
+.sd-total-panel {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 25px;
+}
+
+.sd-topbar {
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 18px;
 }
 
 .sd-heading {
-    display: flex;
-    align-items: center;
-    gap: 17px;
+    gap: 13px;
+    min-width: 0;
 }
 
 .sd-heading-icon {
-    width: 58px;
-    height: 58px;
-    min-width: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #e0f2fe;
-    color: var(--sd-cyan);
-    border-radius: 15px;
-    font-size: 23px;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    font-size: 19px;
+    background: linear-gradient(135deg, var(--sd-cyan-bright), var(--sd-cyan));
+    box-shadow: 0 6px 16px rgba(21, 151, 208, .2);
 }
 
 .sd-eyebrow {
-    color: var(--sd-muted);
-    font-size: 10px;
+    margin-bottom: 4px;
+    color: var(--sd-cyan);
+    font-size: 9px;
     font-weight: 800;
-    letter-spacing: 1.5px;
-    margin-bottom: 7px;
+    letter-spacing: 1.1px;
 }
 
 .sd-heading h1 {
-    font-size: 27px;
+    margin: 0;
+    color: var(--sd-ink);
+    font-size: 25px;
+    line-height: 1.2;
     font-weight: 800;
-    color: var(--sd-text);
-    margin-bottom: 6px;
+    letter-spacing: -.5px;
 }
 
     .sd-heading h1 span {
-        color: var(--sd-primary);
+        color: var(--sd-cyan);
     }
 
 .sd-heading p {
+    margin: 5px 0 0;
     color: var(--sd-muted);
-    font-size: 13px;
-    margin-bottom: 0;
+    font-size: 11px;
 }
 
 .sd-back {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 11px 17px;
-    border: 1px solid var(--sd-border);
+    gap: 8px;
+    flex: 0 0 auto;
+    padding: 10px 13px;
     border-radius: 9px;
-    background: var(--sd-white);
-    color: var(--sd-text);
-    font-size: 13px;
-    font-weight: 700;
+    background: var(--sd-ink);
+    color: #fff;
     text-decoration: none;
-    transition: all .25s ease;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
+    transition: .2s ease;
 }
 
     .sd-back:hover {
-        background: var(--sd-primary);
-        border-color: var(--sd-primary);
-        color: white;
-        transform: translateY(-2px);
+        color: #fff;
+        background: var(--sd-cyan);
+        transform: translateY(-1px);
     }
-
 
 /* =========================================================
    TICKET SUMMARY
 ========================================================= */
 
 .sd-summary {
-    display: flex;
     justify-content: space-between;
-    align-items: center;
     gap: 20px;
-    padding: 23px 25px;
-    margin-bottom: 25px;
-    background: var(--sd-white);
+    min-height: 94px;
+    padding: 16px 20px;
+    margin-bottom: 17px;
     border: 1px solid var(--sd-border);
-    border-radius: var(--sd-radius);
-    box-shadow: var(--sd-shadow);
+    border-radius: 14px;
+    background: linear-gradient(110deg, #fff 0%, #fbfeff 100%);
+    box-shadow: 0 5px 18px rgba(17, 24, 39, .035);
 }
 
 .sd-summary-main {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 15px;
+    min-width: 0;
 }
 
 .sd-ticket-mark {
-    width: 53px;
-    height: 53px;
-    min-width: 53px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 13px;
-    background: #eff6ff;
-    color: var(--sd-primary);
-    font-size: 22px;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: #ecfeff;
+    color: var(--sd-cyan);
+    font-size: 17px;
 }
 
 .sd-summary-number,
-.sd-summary-date {
+.sd-summary-date,
+.sd-summary-total {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
     .sd-summary-number > span,
+    .sd-summary-date > span,
     .sd-summary-total > span:first-child {
         color: var(--sd-muted);
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 800;
-        letter-spacing: 1px;
+        letter-spacing: .7px;
     }
 
     .sd-summary-number strong {
-        font-size: 18px;
-        color: var(--sd-text);
+        color: var(--sd-cyan);
+        font-size: 21px;
+        font-weight: 800;
     }
 
 .sd-summary-separator {
-    height: 45px;
     width: 1px;
-    background: var(--sd-border);
+    height: 42px;
     margin: 0 5px;
+    background: var(--sd-border);
 }
 
-.sd-summary-date > span {
-    color: var(--sd-muted);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .7px;
+.sd-summary-date > span i {
+    margin-right: 4px;
+    color: var(--sd-cyan);
 }
-
-    .sd-summary-date > span i {
-        margin-right: 5px;
-        color: var(--sd-primary);
-    }
 
 .sd-summary-date strong {
-    font-size: 14px;
     color: var(--sd-text);
+    font-size: 12px;
 }
 
 .sd-summary-date small {
     color: var(--sd-muted);
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .sd-summary-total {
-    display: flex;
-    flex-direction: column;
     align-items: flex-end;
-    gap: 9px;
+    flex: 0 0 auto;
+    gap: 7px;
 }
 
 .sd-summary-priority {
     color: var(--sd-muted);
-    font-size: 11px;
+    font-size: 10px;
 }
-
 
 /* =========================================================
    STATUS BADGES
@@ -235,104 +223,100 @@
 .sd-status {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
+    gap: 6px;
     width: fit-content;
-    padding: 7px 12px;
-    border-radius: 30px;
-    font-size: 11px;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 9px;
     font-weight: 800;
     white-space: nowrap;
 }
 
     .sd-status i {
-        font-size: 7px;
+        font-size: 6px;
     }
-
-    /* Open */
 
     .sd-status.open {
         background: #fff7ed;
+        border-color: #fed7aa;
         color: #c2410c;
     }
-
-    /* In Progress */
 
     .sd-status.inprogress,
     .sd-status.in_progress {
         background: #eff6ff;
+        border-color: #bfdbfe;
         color: #2563eb;
     }
 
-    /* Resolved */
-
     .sd-status.resolved {
-        background: #dcfce7;
-        color: #15803d;
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
     }
-
-    /* Closed */
 
     .sd-status.closed {
         background: #f1f5f9;
+        border-color: #e2e8f0;
         color: #475569;
     }
 
-
 /* =========================================================
-   MAIN LAYOUT
+   MAIN GRID
 ========================================================= */
 
 .sd-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-    gap: 22px;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, .9fr);
     align-items: start;
+    gap: 17px;
 }
 
 .sd-main-column,
 .sd-side-column {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    display: grid;
+    gap: 17px;
     min-width: 0;
 }
 
-
 /* =========================================================
-   COMMON PANEL
+   PANELS
 ========================================================= */
 
 .sd-panel {
-    background: var(--sd-white);
-    border: 1px solid var(--sd-border);
-    border-radius: var(--sd-radius);
-    box-shadow: var(--sd-shadow);
+    min-width: 0;
     overflow: hidden;
+    border: 1px solid var(--sd-border);
+    border-radius: 13px;
+    background: var(--sd-surface);
+    box-shadow: 0 4px 15px rgba(17, 24, 39, .035);
+    transition: box-shadow .2s ease, border-color .2s ease;
 }
 
+    .sd-panel:hover {
+        box-shadow: 0 7px 24px rgba(15, 23, 42, .07);
+    }
+
 .sd-panel-heading {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 19px 21px;
-    border-bottom: 1px solid var(--sd-border);
+    gap: 11px;
+    padding: 14px 17px;
+    border-bottom: 1px solid #edf1f5;
 }
 
 .sd-panel-icon {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 11px;
-    font-size: 17px;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 15px;
 }
 
 .sd-cyan {
     background: #ecfeff;
-    color: #0891b2;
+    color: var(--sd-cyan);
 }
 
 .sd-blue {
@@ -347,53 +331,51 @@
 
 .sd-amber {
     background: #fffbeb;
-    color: #d97706;
+    color: #b45309;
 }
 
 .sd-panel-heading h2 {
-    color: var(--sd-text);
-    font-size: 15px;
+    margin: 0 0 3px;
+    color: var(--sd-ink);
+    font-size: 13px;
     font-weight: 800;
-    margin-bottom: 5px;
 }
 
 .sd-panel-heading p {
+    margin: 0;
     color: var(--sd-muted);
-    font-size: 11px;
-    margin-bottom: 0;
+    font-size: 10px;
 }
-
 
 /* =========================================================
-   TICKET INFORMATION
+   COMMON LABELS / TICKET INFORMATION
 ========================================================= */
-
-.sd-ticket-content {
-    padding: 22px;
-}
-
-.sd-info-block {
-    margin-bottom: 22px;
-}
 
 .sd-label {
     display: block;
+    margin-bottom: 5px;
     color: var(--sd-muted);
-    font-size: 10px;
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 9px;
+    letter-spacing: .65px;
 }
 
-.sd-info-block h3 {
-    color: var(--sd-text);
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.5;
-    margin-bottom: 0;
-    overflow-wrap: anywhere;
+.sd-ticket-content {
+    padding: 17px;
 }
 
+.sd-info-block {
+    margin-bottom: 17px;
+}
+
+    .sd-info-block h3 {
+        margin: 0;
+        color: var(--sd-ink);
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
 
 /* =========================================================
    DESCRIPTION
@@ -401,48 +383,47 @@
 
 .sd-description {
     position: relative;
-    padding: 20px 20px 20px 43px;
-    background: #f8fafc;
+    padding: 13px 14px 13px 35px;
     border: 1px solid var(--sd-border);
     border-left: 3px solid var(--sd-cyan);
     border-radius: 9px;
+    background: var(--sd-soft);
 }
 
     .sd-description > i {
         position: absolute;
-        top: 18px;
-        left: 17px;
-        color: #67e8f9;
-        font-size: 17px;
+        top: 14px;
+        left: 13px;
+        color: var(--sd-cyan-bright);
+        font-size: 12px;
     }
 
     .sd-description p {
-        color: #475569;
-        font-size: 13px;
-        line-height: 1.8;
-        margin-bottom: 0;
+        margin: 0;
+        color: #687386;
+        font-size: 10px;
+        line-height: 1.65;
         white-space: pre-line;
         overflow-wrap: anywhere;
     }
 
-
 /* =========================================================
-   INFORMATION GRID
+   CATEGORY / PRIORITY / STATUS
 ========================================================= */
 
 .sd-info-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
-    padding-top: 20px;
-    border-top: 1px solid var(--sd-border);
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid #edf1f5;
 }
 
 .sd-info-item {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 5px;
     min-width: 0;
 }
 
@@ -450,76 +431,77 @@
 .sd-priority-badge {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 8px 11px;
+    gap: 6px;
+    padding: 6px 9px;
     border-radius: 7px;
-    font-size: 11px;
-    font-weight: 800;
     background: #f1f5f9;
     color: #475569;
+    font-size: 9px;
+    font-weight: 800;
 }
 
 .sd-category-badge {
     background: #ecfeff;
-    color: #0e7490;
+    color: #087ea4;
 }
 
 .sd-priority-badge.high {
-    background: #fee2e2;
-    color: #dc2626;
+    background: #fef2f2;
+    color: #b91c1c;
 }
 
 .sd-priority-badge.medium {
-    background: #fff7ed;
-    color: #c2410c;
+    background: #fffbeb;
+    color: #b45309;
 }
 
 .sd-priority-badge.low {
-    background: #dcfce7;
-    color: #15803d;
+    background: #ecfdf5;
+    color: #047857;
 }
 
-
 /* =========================================================
-   ORDER INFORMATION
+   RELATED ORDER
 ========================================================= */
 
 .sd-order-content {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px;
+    gap: 12px;
+    padding: 15px 17px;
 }
 
 .sd-order-icon {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eff6ff;
-    color: var(--sd-primary);
-    border-radius: 12px;
-    font-size: 21px;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #ecfeff;
+    color: var(--sd-cyan);
+    font-size: 16px;
 }
 
 .sd-order-details {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 3px;
+    min-width: 0;
 }
 
+    .sd-order-details .sd-label {
+        margin: 0;
+    }
+
     .sd-order-details strong {
-        font-size: 19px;
-        color: var(--sd-primary);
+        color: var(--sd-cyan);
+        font-size: 17px;
+        font-weight: 800;
     }
 
     .sd-order-details small {
         color: var(--sd-muted);
-        font-size: 11px;
+        font-size: 9px;
     }
-
 
 /* =========================================================
    RESOLUTION INFORMATION
@@ -528,26 +510,24 @@
 .sd-resolution-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 22px;
-    gap: 15px;
+    gap: 12px;
+    padding: 16px 17px;
 }
 
 .sd-resolution-item {
-    display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 9px;
     min-width: 0;
 }
 
 .sd-resolution-icon {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    font-size: 15px;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 12px;
 }
 
 .sd-created-icon {
@@ -556,7 +536,7 @@
 }
 
 .sd-resolved-icon {
-    background: #dcfce7;
+    background: #ecfdf5;
     color: #16a34a;
 }
 
@@ -568,82 +548,82 @@
 .sd-resolution-item > div:last-child {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
+}
+
+.sd-resolution-item .sd-label {
+    margin: 0;
 }
 
 .sd-resolution-item strong {
     color: var(--sd-text);
-    font-size: 12px;
+    font-size: 10px;
+    font-weight: 800;
 }
 
 .sd-resolution-item small {
     color: var(--sd-muted);
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .sd-pending-text {
-    color: #d97706 !important;
+    color: #b45309 !important;
 }
-
 
 /* =========================================================
    TICKET OVERVIEW
 ========================================================= */
 
 .sd-overview {
-    padding: 10px 20px;
+    padding: 7px 16px;
 }
 
 .sd-overview-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    padding: 13px 0;
-    border-bottom: 1px solid #f1f5f9;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f3f6;
 }
 
     .sd-overview-item:last-child {
-        border-bottom: none;
+        border-bottom: 0;
     }
 
     .sd-overview-item span {
         color: var(--sd-muted);
-        font-size: 12px;
+        font-size: 10px;
     }
 
     .sd-overview-item strong {
         color: var(--sd-text);
-        font-size: 12px;
+        font-size: 10px;
         font-weight: 800;
         text-align: right;
         overflow-wrap: anywhere;
     }
-
 
 /* =========================================================
    ADMIN ASSIGNMENT
 ========================================================= */
 
 .sd-admin-content {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 22px;
+    gap: 11px;
+    padding: 15px 17px;
 }
 
 .sd-admin-avatar {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
     background: #eff6ff;
     color: #2563eb;
-    border-radius: 50%;
-    font-size: 19px;
+    font-size: 15px;
 }
 
 .sd-unassigned-avatar {
@@ -654,188 +634,189 @@
 .sd-admin-details {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
     min-width: 0;
 }
 
+    .sd-admin-details .sd-label {
+        margin: 0;
+    }
+
     .sd-admin-details strong {
         color: var(--sd-text);
-        font-size: 14px;
+        font-size: 11px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
     }
 
     .sd-admin-details small {
         color: var(--sd-muted);
-        font-size: 11px;
+        font-size: 9px;
     }
-
 
 /* =========================================================
    UPDATE TICKET STATUS
 ========================================================= */
 
 .sd-update-panel {
-    border: 1px solid #bfdbfe;
-    position: relative;
+    border-color: #ccecf5;
 }
 
     .sd-update-panel .sd-panel-heading {
-        background: #f8fbff;
+        background: #f8fdff;
     }
 
 .sd-update-content {
-    padding: 20px;
+    padding: 14px 16px 16px;
 }
 
 .sd-current-status {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 13px;
-    margin-bottom: 20px;
-    background: #f8fafc;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 13px;
     border: 1px solid var(--sd-border);
-    border-radius: 9px;
+    border-radius: 8px;
+    background: #f8fafc;
 }
 
     .sd-current-status .sd-label {
-        margin-bottom: 0;
+        margin: 0;
     }
 
 .sd-update-field {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin-bottom: 17px;
+    gap: 6px;
+    margin-bottom: 12px;
 }
+
+    .sd-update-field .sd-label {
+        margin: 0;
+    }
 
 .sd-status-select {
     width: 100%;
-    min-height: 45px;
-    padding: 10px 13px;
-    background-color: var(--sd-white);
-    border: 1px solid #cbd5e1;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #d8e1e9;
     border-radius: 8px;
+    outline: none;
+    background: #fff;
     color: var(--sd-text);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 600;
-    outline: none;
     cursor: pointer;
-    transition: all .2s ease;
+    transition: .2s ease;
 }
 
-    .sd-status-select:hover {
-        border-color: var(--sd-primary);
+    .sd-status-select:hover,
+    .sd-status-select:focus {
+        border-color: var(--sd-cyan);
     }
 
     .sd-status-select:focus {
-        border-color: var(--sd-primary);
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, .12);
+        box-shadow: 0 0 0 3px rgba(21, 151, 208, .12);
     }
 
 .sd-update-button {
     width: 100%;
-    min-height: 45px;
+    min-height: 39px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 11px 16px;
-    border: none;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 0;
     border-radius: 8px;
-    background: var(--sd-primary);
-    color: white;
-    font-size: 13px;
-    font-weight: 800;
+    background: var(--sd-ink);
+    color: #fff;
     font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
     cursor: pointer;
-    transition: all .25s ease;
+    transition: .2s ease;
 }
 
     .sd-update-button:hover {
-        background: var(--sd-primary-dark);
-        box-shadow: 0 5px 14px rgba(37, 99, 235, .2);
-        transform: translateY(-2px);
+        background: var(--sd-cyan);
+        box-shadow: 0 5px 14px rgba(21, 151, 208, .18);
+        transform: translateY(-1px);
     }
 
     .sd-update-button:active {
         transform: translateY(0);
     }
 
-
 /* =========================================================
    TICKET TIMELINE
 ========================================================= */
 
 .sd-timeline {
-    position: relative;
-    padding: 23px 21px 23px 25px;
+    padding: 15px 17px 17px;
 }
 
 .sd-timeline-item {
     position: relative;
-    display: flex;
     align-items: flex-start;
-    gap: 14px;
-    padding-bottom: 25px;
+    gap: 10px;
+    padding-bottom: 17px;
 }
 
     .sd-timeline-item:last-child {
         padding-bottom: 0;
     }
 
-    /* Vertical connecting line */
-
-    .sd-timeline-item:not(:last-child)::before {
-        content: "";
+    .sd-timeline-item:not(:last-child)::after {
         position: absolute;
+        top: 27px;
         left: 13px;
-        top: 29px;
-        width: 2px;
         height: calc(100% - 17px);
-        background: #e2e8f0;
+        border-left: 1px dashed #d8e0e8;
+        content: "";
     }
 
 .sd-timeline-marker {
+    z-index: 1;
     width: 28px;
     height: 28px;
-    min-width: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f1f5f9;
-    border: 2px solid #e2e8f0;
+    flex: 0 0 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5eaf0;
     border-radius: 50%;
-    color: #94a3b8;
+    background: #f3f4f6;
+    color: #9ca3af;
     font-size: 10px;
-    z-index: 1;
 }
 
 .sd-timeline-item.is-active .sd-timeline-marker {
-    background: #dcfce7;
-    border-color: #bbf7d0;
-    color: #16a34a;
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
 }
 
 .sd-timeline-item > div {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding-top: 3px;
+    gap: 4px;
+    min-width: 0;
+    padding-top: 2px;
 }
 
 .sd-timeline-item strong {
     color: var(--sd-text);
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 800;
 }
 
 .sd-timeline-item span:not(.sd-timeline-marker) {
     color: var(--sd-muted);
-    font-size: 10px;
+    font-size: 9px;
 }
-
 
 /* =========================================================
    GOPRESS SUPPORT CARD
@@ -843,102 +824,87 @@
 
 .sd-total-panel {
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 21px;
+    gap: 11px;
+    min-height: 72px;
+    padding: 15px 17px;
     overflow: hidden;
-    border-radius: var(--sd-radius);
-    background: linear-gradient(125deg, #1e40af, #2563eb, #0891b2);
-    color: white;
-    box-shadow: 0 8px 22px rgba(37, 99, 235, .16);
+    border-radius: 13px;
+    background: #111827;
+    color: #fff;
+    box-shadow: 0 7px 20px rgba(17, 24, 39, .12);
 }
 
 .sd-total-icon {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 12px;
-    font-size: 20px;
+    width: 37px;
+    height: 37px;
+    flex: 0 0 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(34, 199, 232, .14);
+    color: var(--sd-cyan-bright);
+    font-size: 16px;
 }
 
 .sd-total-copy {
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
+    min-width: 0;
 }
 
     .sd-total-copy span {
-        font-size: 12px;
-        font-weight: 900;
-        letter-spacing: 1.2px;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .6px;
     }
 
     .sd-total-copy small {
-        color: rgba(255,255,255,.8);
-        font-size: 10px;
+        color: #9ca3af;
+        font-size: 9px;
     }
 
 .sd-shield-icon {
     position: absolute;
-    right: 20px;
-    font-size: 65px;
-    color: rgba(255,255,255,.10);
+    right: 17px;
+    color: rgba(34, 199, 232, .12);
+    font-size: 52px;
 }
 
-
 /* =========================================================
-   HOVER EFFECTS
+   RESPONSIVE
 ========================================================= */
 
-.sd-panel {
-    transition: box-shadow .2s ease, border-color .2s ease;
-}
-
-    .sd-panel:hover {
-        box-shadow: 0 7px 24px rgba(15, 23, 42, .07);
-    }
-
-
-/* =========================================================
-   RESPONSIVE - TABLET
-========================================================= */
-
-@media (max-width: 1100px) {
-
+@media (min-width: 1400px) {
     .sd-page {
-        padding: 22px;
+        padding-top: 25px;
     }
 
     .sd-layout {
-        grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
-        gap: 16px;
-    }
-
-    .sd-resolution-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .sd-info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1.9fr) minmax(300px, .85fr);
     }
 }
 
+@media (max-width: 1050px) {
+    .sd-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
 
-/* =========================================================
-   RESPONSIVE - MOBILE
-========================================================= */
+    .sd-side-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
 
-@media (max-width: 768px) {
+    .sd-total-panel {
+        grid-column: 1 / -1;
+    }
+}
 
+@media (max-width: 700px) {
     .sd-page {
-        padding: 15px;
+        padding: 18px 13px 25px;
     }
 
     .sd-topbar {
@@ -946,43 +912,37 @@
         flex-direction: column;
     }
 
-    .sd-heading {
-        align-items: flex-start;
+    .sd-heading h1 {
+        font-size: 22px;
     }
-
-        .sd-heading h1 {
-            font-size: 22px;
-        }
 
     .sd-back {
         width: 100%;
     }
 
     .sd-summary {
-        align-items: flex-start;
+        align-items: stretch;
         flex-direction: column;
-        padding: 18px;
+        gap: 14px;
+        padding: 15px;
     }
 
     .sd-summary-main {
         flex-wrap: wrap;
-        gap: 13px;
+    }
+
+    .sd-summary-separator {
+        display: none;
+    }
+
+    .sd-summary-date {
+        padding-left: 2px;
     }
 
     .sd-summary-total {
-        width: 100%;
         align-items: flex-start;
-        padding-top: 15px;
+        padding-top: 12px;
         border-top: 1px solid var(--sd-border);
-    }
-
-    .sd-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .sd-main-column,
-    .sd-side-column {
-        gap: 15px;
     }
 
     .sd-info-grid {
@@ -991,33 +951,24 @@
 
     .sd-resolution-grid {
         grid-template-columns: 1fr;
+        gap: 13px;
     }
 
-    .sd-panel-heading {
-        padding: 16px;
+    .sd-side-column {
+        grid-template-columns: 1fr;
     }
 
-    .sd-ticket-content {
-        padding: 17px;
-    }
-
-    .sd-overview {
-        padding: 10px 16px;
+    .sd-total-panel {
+        grid-column: auto;
     }
 }
 
-
-/* =========================================================
-   RESPONSIVE - SMALL MOBILE
-========================================================= */
-
-@media (max-width: 480px) {
-
+@media (max-width: 420px) {
     .sd-heading-icon {
-        width: 46px;
-        height: 46px;
-        min-width: 46px;
-        font-size: 18px;
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        font-size: 17px;
     }
 
     .sd-heading h1 {
@@ -1025,60 +976,39 @@
     }
 
     .sd-heading p {
-        font-size: 11px;
-        line-height: 1.6;
+        max-width: 245px;
+        line-height: 1.5;
     }
 
-    .sd-summary-main {
-        align-items: flex-start;
+    .sd-panel-heading {
+        padding: 12px;
     }
 
-    .sd-ticket-mark {
-        width: 43px;
-        height: 43px;
-        min-width: 43px;
-    }
-
-    .sd-summary-separator {
-        display: none;
-    }
-
-    .sd-summary-date {
-        width: 100%;
-        padding-top: 10px;
-        border-top: 1px solid var(--sd-border);
-    }
-
-    .sd-info-block h3 {
-        font-size: 16px;
-    }
-
-    .sd-description {
-        padding: 17px 14px 17px 35px;
-    }
-
-        .sd-description > i {
-            left: 12px;
-        }
-
-        .sd-description p {
+        .sd-panel-heading h2 {
             font-size: 12px;
         }
+
+        .sd-panel-heading p {
+            font-size: 9px;
+        }
+
+    .sd-panel-icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+    }
 
     .sd-current-status {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .sd-panel-heading h2 {
-        font-size: 13px;
+    .sd-ticket-content {
+        padding: 14px;
     }
 
-    .sd-panel-heading p {
-        font-size: 10px;
-    }
-
-    .sd-overview-item {
-        gap: 8px;
+    .sd-overview {
+        padding-right: 13px;
+        padding-left: 13px;
     }
 }
