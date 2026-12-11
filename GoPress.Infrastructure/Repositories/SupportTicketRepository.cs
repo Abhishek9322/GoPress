@@ -151,6 +151,10 @@ namespace GoPress.Infrastructure.Repositories
               return _context.SaveChangesAsync();
         }
 
-      
+        public async Task DeleteAsync(SupportTicket ticket)
+        {
+            _context.SupportTickets.Remove(ticket);
+            await _context.SaveChangesAsync();
+        }
     }
 }
