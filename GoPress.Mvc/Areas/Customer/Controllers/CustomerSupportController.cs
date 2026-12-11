@@ -93,6 +93,38 @@ namespace GoPress.Mvc.Areas.Customer.Controllers
             return View(response.Data);
         }
 
-        //update ticket status  
+        //delete ticket status  
+        // DELETE SUPPORT TICKET
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteCsutomerSupportTicket(int ticketId)
+        {
+            if (ticketId <= 0)
+            {
+                TempData["Error"] = "Invalid support ticket ID.";
+                return RedirectToAction(nameof(GetAllCustomerSupportTicket));
+            }
+
+            var response = await _apiService.DeleteAsync<Response<string>>
+            (
+                $"api/customer/Support/{ticketId}/Delete-Ticket"
+            );
+
+            if (response == null || !response.Succeeded)
+            {
+                TempData["Error"] = response?.Message
+                    ?? "Unable to delete support ticket. Please try again.";
+
+                return RedirectToAction(
+                    nameof(GetCustomerSupportTicketDetails),
+                    new { ticketId }
+                );
+            }
+
+            TempData["Success"] = "Support ticket deleted successfully.";
+
+            return RedirectToAction(nameof(GetAllCustomerSupportTicket));
+        }
     }
 }
