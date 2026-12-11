@@ -115,6 +115,56 @@
         transform: translateY(-1px);
     }
 
+
+
+/* =========================================================
+   HEADER ACTIONS / DELETE TICKET
+========================================================= */
+
+.sd-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.sd-delete-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.sd-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 10px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    background: #fff1f2;
+    color: #b91c1c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .sd-delete-button:hover {
+        border-color: #dc2626;
+        background: #dc2626;
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(220, 38, 38, .18);
+        transform: translateY(-1px);
+    }
+
+    .sd-delete-button:focus-visible {
+        outline: 3px solid rgba(220, 38, 38, .25);
+        outline-offset: 2px;
+    }
+
 /* =========================================================
    TICKET SUMMARY
 ========================================================= */
@@ -793,7 +843,19 @@
         font-size: 22px;
     }
 
-    .sd-back {
+    .sd-header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sd-back,
+    .sd-delete-button {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    .sd-delete-form {
         width: 100%;
     }
 
@@ -846,6 +908,10 @@
 ========================================================= */
 
 @media (max-width: 420px) {
+
+    .sd-header-actions {
+        grid-template-columns: 1fr;
+    }
 
     .sd-heading-icon {
         width: 42px;
