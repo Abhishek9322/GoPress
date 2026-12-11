@@ -95,7 +95,9 @@ namespace GoPress.Mvc.Areas.Admin.Controllers
         //    return View(allTickets.Data);
         //}
 
+          
 
+        //500 error debug 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateSupportTiccketStatusAdmin(UpdateSupportTicketStatusViewModel model)
