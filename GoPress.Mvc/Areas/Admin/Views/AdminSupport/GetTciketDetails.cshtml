@@ -638,6 +638,73 @@
             </section>
 
 
+            <!-- UPDATE TICKET STATUS -->
+
+            <section class="sd-panel sd-update-panel">
+
+                <div class="sd-panel-heading">
+
+                    <div class="sd-panel-icon sd-cyan">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </div>
+
+                    <div>
+                        <h2>Update Ticket Status</h2>
+                        <p>Change the current ticket status</p>
+                    </div>
+
+                </div>
+
+                <div class="sd-update-content">
+
+                    <div class="sd-current-status">
+                        <span class="sd-label">CURRENT STATUS</span>
+                        <span class="sd-status @statusClass">
+                            <i class="fa-solid fa-circle"></i>
+                            @statusText
+                        </span>
+                    </div>
+
+                    <form asp-area="Admin"
+                          asp-controller="AdminSupport"
+                          asp-action="UpdateSupportTiccketStatusAdmin"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden" name="TicketId" value="@Model.Id" />
+
+                        <div class="sd-update-field">
+                            <label for="Status" class="sd-label">NEW STATUS</label>
+
+                            <select id="Status"
+                                    name="Status"
+                                    class="sd-status-select"
+                                    required>
+
+                                @foreach (var status in Enum.GetValues<GoPress.Mvc.Areas.Admin.Models.SupportTicketStatusEnumViewModel>())
+                                {
+                                    <option value="@((int)status)"
+                                            selected="@(status.ToString() == statusText)">
+                                        @status
+                                    </option>
+                                }
+
+                            </select>
+                        </div>
+
+                        <button type="submit" class="sd-update-button">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            Update Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
             <!-- TICKET TIMELINE -->
 
             <section class="sd-panel">
