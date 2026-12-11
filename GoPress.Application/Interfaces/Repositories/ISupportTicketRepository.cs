@@ -34,5 +34,7 @@ namespace GoPress.Application.Interfaces.Repositories
 
         Task UpdateAsync(SupportTicket ticket);
 
+        Task DeleteAsync(SupportTicket ticket);
+
     }
 }

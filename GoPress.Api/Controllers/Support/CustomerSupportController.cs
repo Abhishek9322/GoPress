@@ -73,6 +73,25 @@ namespace GoPress.Api.Controllers.Support
             return Ok(response);
         }
 
+        [HttpDelete("{ticketId}/Delete-Ticket")]
+        public async Task<IActionResult> DeleteSupportTicket(int ticketId)
+        {
+
+            var currentUser = User.GetCurrentUser();
+            var response = await _mediator.Send(new DeleteCsutomerSupportTicketCommand
+            {
+                CustomerId = currentUser.UserId,
+                ticketId = ticketId
+
+            });
+
+            if(response.Data==null)
+            {
+                return BadRequest(response);
+            }
+            return Ok(response);
+        }
+
     }
 
 
