@@ -4,10 +4,10 @@ using Microsoft.AspNetCore.Mvc;
 namespace GoPress.Mvc.Areas.SupportMessage.Controllers
 {
     [Area("SupportMessage")]
-    public class AdminSupportMessageController :Controller
+    public class SupportMessageController :Controller
     {
         private readonly ApiService _apiService;
-        public AdminSupportMessageController(ApiService apiService)
+        public SupportMessageController(ApiService apiService)
         {
             _apiService = apiService;
         }
