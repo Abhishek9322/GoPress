@@ -1,0 +1,174 @@
+﻿@model GoPress.Mvc.Areas.Customer.Models.SupportCustomerMessagePageViewModel
+
+
+@{
+    ViewData["Title"] = "Support Conversation";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet"
+      href="~/css/customer-support-message.css" />
+
+<div class="chat-page">
+
+    <div class="chat-container">
+
+        <!-- HEADER -->
+
+        <div class="chat-header">
+
+            <div class="chat-header-info">
+
+                <div class="chat-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+
+                <div>
+                    <h3>Support Conversation</h3>
+                    <p>Ticket #@Model.TicketId</p>
+                </div>
+
+            </div>
+
+            <a asp-area="Customer"
+               asp-controller="SupportTicket"
+               asp-action="Index"
+               class="back-btn">
+
+                <i class="fas fa-arrow-left"></i>
+                Back to Tickets
+
+            </a>
+
+        </div>
+
+
+        <!-- ALERTS -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+
+        <!-- CHAT BODY -->
+
+        <div class="chat-body" id="chatBody">
+
+            @if (Model.Messages != null && Model.Messages.Any())
+            {
+                foreach (var message in Model.Messages.OrderBy(x => x.CreatedAt))
+                {
+                    <div class="message-row @(message.IsAdmin ? "other-message" : "my-message")">
+
+                        <div class="message-content">
+
+                            <div class="message-sender">
+
+                                @(message.IsAdmin ? "Admin" : "You")
+
+                            </div>
+
+                            <div class="message-bubble">
+
+                                @message.Message
+
+                            </div>
+
+                            <div class="message-time">
+
+                                @message.CreatedAt.ToLocalTime()
+                                .ToString("dd MMM yyyy, hh:mm tt")
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-chat">
+
+                    <i class="far fa-comments"></i>
+
+                    <h4>No Messages Yet</h4>
+
+                    <p>
+                        Start a conversation with our support team.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- SEND MESSAGE -->
+
+        <div class="chat-footer">
+
+            <form asp-area="Customer"
+                  asp-controller="CustomerSupportMessages"
+                  asp-action="SendCustomerSupportMessage"
+                  method="post"
+                  class="message-form">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="TicketId"
+                       value="@Model.TicketId" />
+
+                <input type="hidden"
+                       name="NewMessage.SupportTicketId"
+                       value="@Model.TicketId" />
+
+                <textarea name="NewMessage.Message"
+                          placeholder="Type your message here..."
+                          required
+                          maxlength="1000"
+                          rows="1"></textarea>
+
+                <button type="submit" class="send-btn">
+
+                    <i class="fas fa-paper-plane"></i>
+                    Send
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const chatBody = document.getElementById("chatBody");
+
+            if (chatBody) {
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }
+
+        });
+
+    </script>
+
+}

@@ -1,4 +1,6 @@
-﻿namespace GoPress.Mvc.Areas.Customer.Models
+﻿using GoPress.Mvc.Areas.Admin.Models;
+
+namespace GoPress.Mvc.Areas.Customer.Models
 {
     public class OrderDetailsViewModel
     {

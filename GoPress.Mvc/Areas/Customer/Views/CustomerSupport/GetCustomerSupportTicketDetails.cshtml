@@ -66,6 +66,17 @@
 
             </a>
 
+            <a asp-area="Customer"
+               asp-controller="CustomerSupportMessages"
+               asp-action="getCustomerSupportTicketMessage"
+               asp-route-ticketId="@Model.Id"
+               class="btn btn-primary">
+
+                <i class="fas fa-comments"></i>
+                View Conversation
+
+            </a>
+
            @if(Model.Status.ToString().Equals("Open",StringComparison.OrdinalIgnoreCase))
            {
             <form asp-area="Customer"

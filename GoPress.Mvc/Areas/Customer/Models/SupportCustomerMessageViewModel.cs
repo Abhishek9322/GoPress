@@ -1,12 +1,12 @@
-﻿namespace GoPress.Mvc.Areas.SupportMessage.Models
+﻿namespace GoPress.Mvc.Areas.Customer.Models
 {
-    public class SupportMessageViewModel
+    public class SupportCustomerMessageViewModel
     {
         public int Id { get; set; }
 
         public int SupportTicketId { get; set; }
 
-        public string SenderId { get; set; }
+        public int SenderId { get; set; }
 
         public string Message { get; set; }
 

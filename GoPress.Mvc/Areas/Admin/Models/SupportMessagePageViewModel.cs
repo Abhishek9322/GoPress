@@ -1,4 +1,4 @@
-﻿namespace GoPress.Mvc.Areas.SupportMessage.Models
+﻿namespace GoPress.Mvc.Areas.Admin.Models
 {
     public class SupportMessagePageViewModel
     {
