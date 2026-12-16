@@ -41,6 +41,7 @@ namespace GoPress.Mvc.Areas.Customer.Controllers
             {
                 SupportTicketId = model.TicketId,
                 Message = model.NewMessage.Message
+                
             };
 
             var response = await _apiService.PostAsync<object,Response<int>>

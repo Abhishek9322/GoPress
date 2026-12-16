@@ -64,7 +64,7 @@ namespace GoPress.Application.Features.Support.SupportMessages.GetSupportMessage
                 Id = message.Id,
                 SupportTicketId = message.SupportTicketId,
                 SenderId = message.SenderId,
-                SenderName = message.Sender?.FullName ?? "Unknown",
+                //SenderName = message.Sender?.FullName ?? "Unknown",
                 Message = message.Message,
                 IsRead = message.IsRead,
                 CreatedAt = message.CreatedAt
