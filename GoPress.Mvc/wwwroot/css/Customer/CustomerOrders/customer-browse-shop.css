@@ -1,0 +1,383 @@
+﻿
+/* =========================================================
+   GOPRESS - MODERN BROWSE SHOPS
+========================================================= */
+.browse-container {
+    max-width: 1320px;
+    margin: 35px auto;
+    padding: 0 24px;
+    font-family: 'Segoe UI', sans-serif;
+    color: #24364b;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.browse-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+    .browse-header h2 {
+        font-size: 30px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        color: #163b5c;
+        margin-bottom: 8px;
+    }
+
+    .browse-header p {
+        font-size: 14px;
+        color: #8392a5;
+        margin: 0;
+    }
+
+    .browse-header .btn {
+        border-radius: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s ease;
+    }
+
+        .browse-header .btn:hover {
+            transform: translateY(-2px);
+        }
+
+/* =========================================================
+   SEARCH SECTION
+========================================================= */
+
+.search-box {
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #e9eef5;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(30, 64, 100, 0.04);
+}
+
+    .search-box .input-group {
+        max-width: 650px;
+    }
+
+    .search-box .form-control {
+        height: 48px;
+        padding: 0 16px;
+        font-size: 14px;
+        border: 1px solid #e1e8f0;
+        border-radius: 10px 0 0 10px;
+        box-shadow: none;
+    }
+
+        .search-box .form-control:focus {
+            border-color: #2783c5;
+            box-shadow: 0 0 0 3px rgba(39, 131, 197, 0.09);
+        }
+
+    .search-box .btn {
+        padding: 0 24px;
+        border-radius: 0 10px 10px 0;
+        background: #1769aa;
+        border-color: #1769aa;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.25s ease;
+    }
+
+        .search-box .btn:hover {
+            background: #10558c;
+        }
+
+/* =========================================================
+   SHOP GRID
+========================================================= */
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* =========================================================
+   SHOP CARD
+========================================================= */
+
+.shop-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e9eef5;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 22px rgba(25, 55, 90, 0.055);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .shop-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 16px 35px rgba(25, 55, 90, 0.12);
+        border-color: #d6e5f3;
+    }
+
+/* =========================================================
+   SHOP IMAGE
+========================================================= */
+
+.shop-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    background: #edf3f9;
+    transition: transform 0.5s ease;
+}
+
+.shop-card:hover .shop-image {
+    transform: scale(1.035);
+}
+
+/* =========================================================
+   SHOP BODY
+========================================================= */
+
+.shop-body {
+    padding: 21px 22px;
+    flex: 1;
+    position: relative;
+}
+
+    .shop-body h4 {
+        font-size: 19px;
+        font-weight: 750;
+        color: #193d5d;
+        margin: 0 0 13px;
+        line-height: 1.4;
+        letter-spacing: -0.3px;
+    }
+
+    /* =========================================================
+   OPEN / CLOSED STATUS
+========================================================= */
+
+    .shop-body .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+    }
+
+        /* OPEN */
+
+        .shop-body .status.open {
+            color: #07834d;
+            background: #e7f8ef;
+            border: 1px solid #c8efda;
+        }
+
+            .shop-body .status.open::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #10a765;
+                box-shadow: 0 0 0 3px rgba(16, 167, 101, 0.13);
+            }
+
+        /* CLOSED */
+
+        .shop-body .status.closed {
+            color: #d13d43;
+            background: #fff0f0;
+            border: 1px solid #f8d2d4;
+        }
+
+            .shop-body .status.closed::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #df454b;
+                box-shadow: 0 0 0 3px rgba(223, 69, 75, 0.12);
+            }
+
+    /* =========================================================
+   SHOP INFORMATION
+========================================================= */
+
+    .shop-body p {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        color: #687b90;
+        font-size: 13px;
+        line-height: 1.65;
+        margin-bottom: 12px;
+    }
+
+        .shop-body p i {
+            color: #2886c4;
+            font-size: 14px;
+            width: 17px;
+            min-width: 17px;
+            margin-top: 3px;
+        }
+
+    .shop-body .description {
+        display: block;
+        color: #8a98a9;
+        font-size: 13px;
+        line-height: 1.7;
+        padding-top: 15px;
+        margin-top: 15px;
+        margin-bottom: 0;
+        border-top: 1px solid #edf1f6;
+    }
+
+/* =========================================================
+   FOOTER ACTION BUTTONS
+========================================================= */
+
+.shop-footer {
+    display: flex;
+    gap: 11px;
+    padding: 16px 20px;
+    background: #f9fbfd;
+    border-top: 1px solid #edf1f6;
+}
+
+    .shop-footer .btn {
+        flex: 1;
+        padding: 11px 9px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: all 0.25s ease;
+    }
+
+    .shop-footer .btn-outline-primary {
+        color: #1769aa;
+        border: 1px solid #cbddec;
+        background: #ffffff;
+    }
+
+        .shop-footer .btn-outline-primary:hover {
+            background: #eaf4fc;
+            border-color: #1769aa;
+            color: #12568b;
+            transform: translateY(-2px);
+        }
+
+    .shop-footer .btn-success {
+        background: linear-gradient(135deg, #15945e, #087c4c);
+        border: 1px solid #15945e;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(21, 148, 94, 0.15);
+    }
+
+        .shop-footer .btn-success:hover {
+            background: linear-gradient(135deg, #087c4c, #06673e);
+            border-color: #087c4c;
+            transform: translateY(-2px);
+        }
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-box {
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd9e7;
+    border-radius: 18px;
+    padding: 65px 20px;
+    margin-top: 25px;
+}
+
+    .empty-box > i {
+        font-size: 52px;
+        color: #a8b9ca;
+        margin-bottom: 20px;
+    }
+
+    .empty-box h4 {
+        font-size: 21px;
+        font-weight: 750;
+        color: #193d5d;
+        margin-bottom: 9px;
+    }
+
+    .empty-box p {
+        font-size: 14px;
+        color: #8a98a9;
+    }
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1100px) {
+    .shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .browse-container {
+        padding: 0 15px;
+        margin-top: 22px;
+    }
+
+    .browse-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .browse-header h2 {
+            font-size: 25px;
+        }
+
+    .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .shop-image {
+        height: 210px;
+    }
+
+    .search-box {
+        padding: 14px;
+    }
+
+    .shop-body {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 400px) {
+    .shop-footer {
+        flex-direction: column;
+    }
+
+        .shop-footer .btn {
+            width: 100%;
+        }
+
+    .search-box .btn {
+        padding: 0 13px;
+    }
+}
+
