@@ -12,16 +12,11 @@ namespace GoPress.Mvc.Areas.Admin.Controllers
             _apiService = apiService;
         }
 
-
-        public IActionResult SendAdminSupportMessage()
-        {
-            return View();
-        }
-
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SendAdminSupportMessage(int ticketId)
         {
+
             return RedirectToAction();
         }
 

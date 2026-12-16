@@ -1,13 +1,13 @@
 ﻿@model GoPress.Mvc.Areas.Customer.Models.SupportCustomerMessagePageViewModel
 
-
 @{
     ViewData["Title"] = "Support Conversation";
     Layout = "_Layout";
 }
 
 <link rel="stylesheet"
-      href="~/css/customer-support-message.css" />
+      href="~/css/customer-support-message.css"
+      asp-append-version="true" />
 
 <div class="chat-page">
 
@@ -23,7 +23,7 @@
                     <i class="fas fa-headset"></i>
                 </div>
 
-                <div>
+                <div class="chat-heading">
                     <h3>Support Conversation</h3>
                     <p>Ticket #@Model.TicketId</p>
                 </div>
@@ -31,12 +31,13 @@
             </div>
 
             <a asp-area="Customer"
-               asp-controller="SupportTicket"
-               asp-action="Index"
+               asp-controller="CustomerSupport"
+               asp-action="GetCustomerSupportTicketDetails"
+               asp-route-ticketId="@Model.TicketId"
                class="back-btn">
 
                 <i class="fas fa-arrow-left"></i>
-                Back to Tickets
+                <span>Back to Ticket</span>
 
             </a>
 
@@ -46,14 +47,16 @@
         <!-- ALERTS -->
         @if (TempData["Success"] != null)
         {
-            <div class="alert alert-success">
+            <div class="chat-alert chat-alert-success">
+                <i class="fas fa-check-circle"></i>
                 @TempData["Success"]
             </div>
         }
 
         @if (TempData["Error"] != null)
         {
-            <div class="alert alert-danger">
+            <div class="chat-alert chat-alert-error">
+                <i class="fas fa-exclamation-circle"></i>
                 @TempData["Error"]
             </div>
         }
@@ -67,27 +70,48 @@
             {
                 foreach (var message in Model.Messages.OrderBy(x => x.CreatedAt))
                 {
-                    <div class="message-row @(message.IsAdmin ? "other-message" : "my-message")">
+                    <div class="message-row @(message.IsAdmin ? "admin-message" : "customer-message")">
 
                         <div class="message-content">
 
+                            <!-- SENDER -->
+
                             <div class="message-sender">
 
-                                @(message.IsAdmin ? "Admin" : "You")
+                                @if (message.IsAdmin)
+                                {
+                                    <span class="sender-icon admin-icon">
+                                        <i class="fas fa-headset"></i>
+                                    </span>
+
+                                    <span>Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="sender-icon customer-icon">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+
+                                    <span>You</span>
+                                }
 
                             </div>
+
+
+                            <!-- MESSAGE -->
 
                             <div class="message-bubble">
-
                                 @message.Message
-
                             </div>
 
+
+                            <!-- TIME -->
+
                             <div class="message-time">
+                                <i class="far fa-clock"></i>
 
                                 @message.CreatedAt.ToLocalTime()
                                 .ToString("dd MMM yyyy, hh:mm tt")
-
                             </div>
 
                         </div>
@@ -99,7 +123,9 @@
             {
                 <div class="empty-chat">
 
-                    <i class="far fa-comments"></i>
+                    <div class="empty-chat-icon">
+                        <i class="far fa-comments"></i>
+                    </div>
 
                     <h4>No Messages Yet</h4>
 
@@ -113,7 +139,7 @@
         </div>
 
 
-        <!-- SEND MESSAGE -->
+        <!-- MESSAGE INPUT -->
 
         <div class="chat-footer">
 
@@ -133,20 +159,33 @@
                        name="NewMessage.SupportTicketId"
                        value="@Model.TicketId" />
 
-                <textarea name="NewMessage.Message"
-                          placeholder="Type your message here..."
-                          required
-                          maxlength="1000"
-                          rows="1"></textarea>
+
+                <div class="message-input-wrapper">
+
+                    <textarea name="NewMessage.Message"
+                              id="messageInput"
+                              placeholder="Type your message here..."
+                              required
+                              maxlength="1000"
+                              rows="1"></textarea>
+
+                </div>
+
 
                 <button type="submit" class="send-btn">
 
                     <i class="fas fa-paper-plane"></i>
-                    Send
+
+                    <span>Send</span>
 
                 </button>
 
             </form>
+
+            <div class="chat-footer-note">
+                <i class="fas fa-lock"></i>
+                Your conversation is private and secure.
+            </div>
 
         </div>
 
@@ -161,10 +200,30 @@
 
         document.addEventListener("DOMContentLoaded", function () {
 
+            // Scroll to latest message
+
             const chatBody = document.getElementById("chatBody");
 
             if (chatBody) {
                 chatBody.scrollTop = chatBody.scrollHeight;
+            }
+
+
+            // Auto resize textarea
+
+            const messageInput = document.getElementById("messageInput");
+
+            if (messageInput) {
+
+                messageInput.addEventListener("input", function () {
+
+                    this.style.height = "auto";
+
+                    this.style.height =
+                        Math.min(this.scrollHeight, 110) + "px";
+
+                });
+
             }
 
         });
