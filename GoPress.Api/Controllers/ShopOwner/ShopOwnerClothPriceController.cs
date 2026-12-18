@@ -14,10 +14,17 @@ namespace GoPress.Api.Controllers.ShopOwner
     [Authorize(Roles = "ShopOwner")]
     public class ShopOwnerClothPriceController : ControllerBase
     {
-        private readonly IMediator _mediator;
+        private readonly IMediator _mediator; 
         public ShopOwnerClothPriceController(IMediator mediator)
         {
             _mediator = mediator;
+        }
+
+        [HttpGet("ClothType")]
+        public async Task<IActionResult>GetClothType()
+        {
+
+            return Ok();
         }
 
         [HttpPost("Cloth-price")]

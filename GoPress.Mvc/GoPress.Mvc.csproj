@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\css\Admin\AdminSupportMessage\" />
+    <Folder Include="wwwroot\css\Auth\" />
     <Folder Include="wwwroot\images\default\" />
     <Folder Include="wwwroot\images\shops\" />
     <Folder Include="wwwroot\images\products\" />
