@@ -126,9 +126,7 @@
 
             @foreach (var order in Model)
             {
-                var statusClass =
-                $"status-{order.Status.ToString().ToLower().Replace("_", "-")}";
-
+                var statusClass =$"status-{order.Status.ToString().ToLower().Replace("_", "-")}";
 
                 <div class="order-card">
 
