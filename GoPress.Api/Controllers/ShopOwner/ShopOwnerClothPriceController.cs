@@ -23,8 +23,18 @@ namespace GoPress.Api.Controllers.ShopOwner
         [HttpGet("ClothType")]
         public async Task<IActionResult>GetClothType()
         {
+            var currentuser = User.GetCurrentUser();
 
-            return Ok();
+            var response = await _mediator.Send(new GetClothTypeByShopOwnerQuery
+            {
+                ShopOnwerId = currentuser.UserId
+            });
+
+            if(response==null)
+            {
+                return BadRequest(response);
+            }
+            return Ok(response);
         }
 
         [HttpPost("Cloth-price")]

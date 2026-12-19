@@ -36,7 +36,7 @@ namespace GoPress.Infrastructure.Repositories
                    x.ClothTypeId == clothTypeId);
         }
 
-        public async Task<List<ShopOwnerClothPrice>> GetShopPricesAsync(int shopOwnerId)
+        public async Task<List<ShopOwnerClothPrice>> GetClothTypeAsync(int shopOwnerId)
         {
             return await _context.ShopOwnerClothPrices
                  .Include(x => x.ClothType)
@@ -54,7 +54,9 @@ namespace GoPress.Infrastructure.Repositories
         }
         public async Task<ShopOwnerClothPrice?> GetByIdAsync(int id)
         {
-            return await _context.ShopOwnerClothPrices.AsNoTracking().FirstOrDefaultAsync(c=>c.Id == id);
+            return await _context.ShopOwnerClothPrices
+                .AsNoTracking()
+                .FirstOrDefaultAsync(c=>c.Id == id);
 
         }
         public async Task UpdateAsync(ShopOwnerClothPrice clothPrice)

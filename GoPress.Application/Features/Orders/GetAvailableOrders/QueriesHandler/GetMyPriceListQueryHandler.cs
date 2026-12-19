@@ -20,8 +20,7 @@ namespace GoPress.Application.Features.Orders.GetAvailableOrders.QueriesHandler
         }
         public async Task<Response<List<ShopOwnerClothPriceDto>>> Handle(GetMyPriceListQuery request, CancellationToken cancellationToken)
         {
-            var prices = await _shopOwnerClothPriceRepository
-                               .GetByShopOwnerIdAsync(request.ShopOwnerId);
+            var prices = await _shopOwnerClothPriceRepository.GetByShopOwnerIdAsync(request.ShopOwnerId);
 
             var result = prices.Select(priceses=>new ShopOwnerClothPriceDto
             {
@@ -32,9 +31,7 @@ namespace GoPress.Application.Features.Orders.GetAvailableOrders.QueriesHandler
 
             }).ToList();
 
-            return new Response<List<ShopOwnerClothPriceDto>>(
-               result,
-               "Price List");
+            return new Response<List<ShopOwnerClothPriceDto>>( result,"Price List");
 
 
         }
