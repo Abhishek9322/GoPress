@@ -1,1 +1,276 @@
-﻿
+﻿@model List<GoPress.Mvc.Areas.ShopOwner.Models.ShopOwnerClothPriceViewModel>
+
+@{
+    ViewData["Title"] = "My Cloth Prices";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/ShopOwner/ShopOwnerClothPrice/shopowner-cloth-price.css"
+          asp-append-version="true" />
+}
+
+<div class="cloth-price-page">
+
+    <!-- PAGE HEADER -->
+    <div class="cloth-price-header">
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                <i class="fa-solid fa-tags"></i>
+            </div>
+
+            <div class="header-content">
+
+                <span class="header-label">SHOP MANAGEMENT</span>
+
+                <h2>Cloth Price Management</h2>
+
+                <p>
+                    Manage your laundry services and keep your cloth prices updated.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-area="ShopOwner"
+           asp-controller="ShopOwnerClothPrice"
+           asp-action="AddClothPrice"
+           class="add-price-btn">
+
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Cloth Price</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="price-alert success-alert">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>@TempData["Success"]</span>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="price-alert error-alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>@TempData["Error"]</span>
+        </div>
+    }
+
+
+    <!-- SUMMARY -->
+
+    <div class="price-summary">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+
+            <div class="summary-content">
+
+                <span class="summary-label">Total Cloth Types</span>
+
+                <h3>@(Model?.Count ?? 0)</h3>
+
+                <p>Currently configured cloth prices</p>
+
+            </div>
+
+        </div>
+
+        <div class="summary-decoration">
+            <i class="fa-solid fa-tags"></i>
+        </div>
+
+    </div>
+
+
+    <!-- PRICE LIST -->
+
+    <div class="price-list-section">
+
+        <div class="section-header">
+
+            <div>
+                <h3>Your Cloth Pricing</h3>
+                <p>View and manage all your configured cloth service rates.</p>
+            </div>
+
+            <span class="price-count">
+                <i class="fa-solid fa-list"></i>
+                @(Model?.Count ?? 0) Items
+            </span>
+
+        </div>
+
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-container">
+
+                <table class="cloth-price-table">
+
+                    <thead>
+                        <tr>
+                            <th>SR. NO.</th>
+                            <th>CLOTH TYPE</th>
+                            <th>PRICE PER CLOTH</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            <tr>
+
+                                <!-- SERIAL NUMBER -->
+
+                                <td>
+                                    <span class="serial-number">
+                                        @((i + 1).ToString("D2"))
+                                    </span>
+                                </td>
+
+
+                                <!-- CLOTH INFORMATION -->
+
+                                <td>
+
+                                    <div class="cloth-info">
+
+                                        <div class="cloth-avatar">
+                                            <i class="fa-solid fa-shirt"></i>
+                                        </div>
+
+                                        <div class="cloth-details">
+
+                                            <strong>
+                                                @Model[i].ClothName
+                                            </strong>
+
+                                            <span>
+                                                Cloth ID: @Model[i].ClothTypeId
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- PRICE -->
+
+                                <td>
+
+                                    <span class="cloth-price-value">
+                                        ₹@Model[i].Price.ToString("N2")
+                                    </span>
+
+                                </td>
+
+
+                                <!-- ACTION BUTTONS -->
+
+                                <td>
+
+                                    <div class="price-actions">
+
+                                        <!-- UPDATE -->
+
+                                        <a asp-area="ShopOwner"
+                                           asp-controller="ShopOwnerClothPrice"
+                                           asp-action="UpdateClothPrice"
+                                           asp-route-priceId="@Model[i].Id"
+                                           class="action-btn update-btn"
+                                           title="Update Cloth Price">
+
+                                            <i class="fa-solid fa-pen"></i>
+
+                                            <span> </span>
+
+                                        </a>
+
+
+                                        <!-- DELETE -->
+
+                                        <form asp-area="ShopOwner"
+                                              asp-controller="ShopOwnerClothPrice"
+                                              asp-action="DeleteClothPrice"
+                                              asp-route-priceId="@Model[i].Id"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to remove this cloth price?');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="action-btn delete-btn"
+                                                    title="Delete Cloth Price">
+
+                                                <i class="fa-solid fa-trash"></i>
+
+                                                <span> </span>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <!-- EMPTY STATE -->
+
+            <div class="empty-price-state">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+
+                <h3>No Cloth Prices Found</h3>
+
+                <p>
+                    You haven't added any cloth prices yet.
+                    Start by configuring your first laundry service price.
+                </p>
+
+                <a asp-area="ShopOwner"
+                   asp-controller="ShopOwnerClothPrice"
+                   asp-action="AddClothPrice"
+                   class="empty-add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Your First Cloth Price
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>
