@@ -20,6 +20,19 @@ namespace GoPress.Api.Controllers.ShopOwner
             _mediator = mediator;
         }
 
+        [HttpPost("AddCloth-Type")]
+        public async Task<IActionResult> AddClothType(AddClothTypesDto addCloth)
+        {
+            var command = new AddClothTypeCommand
+            {
+                ClothTypes = addCloth
+            };
+
+            var response = await _mediator.Send(command);
+
+            return Ok(response);
+        }
+
         [HttpGet("ClothType")]
         public async Task<IActionResult>GetClothType()
         {
@@ -38,8 +51,17 @@ namespace GoPress.Api.Controllers.ShopOwner
         }
 
         [HttpPost("Cloth-price")]
-        public async Task<IActionResult> AddClothPrice(AddClothPriceDto addClothPrice)
+        public async Task<IActionResult> AddClothPrice([FromBody]AddClothPriceDto addClothPrice)
         {
+
+            if (addClothPrice == null)
+                return BadRequest("Request body is required.");
+
+            if (addClothPrice.ClothTypeId <= 0)
+                return BadRequest("Invalid cloth type.");
+
+            if (addClothPrice.Price <= 0)
+                return BadRequest("Price must be greater than zero.");
             var currentuser = User.GetCurrentUser();
 
             var command = new AddClothPriceCommand

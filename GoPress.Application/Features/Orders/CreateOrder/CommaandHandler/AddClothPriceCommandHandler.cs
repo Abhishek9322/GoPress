@@ -24,8 +24,7 @@ namespace GoPress.Application.Features.Orders.CreateOrder.CommaandHandler
 
             if (existing != null)
             {
-                return new Response<string>(
-                    "Price already exists");
+                return new Response<string>("Price already exists");
             }
 
 

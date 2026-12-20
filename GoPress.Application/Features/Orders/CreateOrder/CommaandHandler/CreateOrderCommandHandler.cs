@@ -37,8 +37,7 @@ namespace GoPress.Application.Features.Orders.CreateOrder.CommaandHandlers
 
             foreach (var item in request.Order.OrderItems)
             {
-                var clothPrice = await _shopOwnerClothPriceRepository
-                         .GetByShopOwnerAndClothTypeAsync(request.Order.ShopOwnerId, item.ClothTypeId);
+                var clothPrice = await _shopOwnerClothPriceRepository.GetByShopOwnerAndClothTypeAsync(request.Order.ShopOwnerId, item.ClothTypeId);
 
                 if (clothPrice == null)
                 {

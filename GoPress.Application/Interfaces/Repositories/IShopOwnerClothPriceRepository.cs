@@ -9,7 +9,9 @@ namespace GoPress.Application.Interfaces.Repositories
 {
     public interface IShopOwnerClothPriceRepository
     {
+        Task AddClothTypeAsync(ClothType clothType);
         Task AddAsync(ShopOwnerClothPrice clothPrice);
+        Task<ClothType?> GetClothTypeByNameAsync(string name);
         Task<ShopOwnerClothPrice?> GetByShopOwnerAndClothTypeAsync(int shopOwnerId,int clothTypeId);
         Task<List<ShopOwnerClothPrice>> GetClothTypeAsync(int shopOwnerId);
         Task<List<ShopOwnerClothPrice>> GetByShopOwnerIdAsync(int shopOwnerId);

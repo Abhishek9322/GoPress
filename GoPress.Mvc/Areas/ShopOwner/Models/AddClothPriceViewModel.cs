@@ -5,7 +5,7 @@ namespace GoPress.Mvc.Areas.ShopOwner.Models
     public class AddClothPriceViewModel
     {
         [Required(ErrorMessage = "Please select cloth type.")]
-        [Range(1, int.MaxValue, ErrorMessage = "Please select a valid cloth type.")]
+        //[Range(1, int.MaxValue, ErrorMessage = "Please select a valid cloth type.")]
         public int ClothTypeId { get; set; }
 
         [Required(ErrorMessage = "Please enter price.")]
