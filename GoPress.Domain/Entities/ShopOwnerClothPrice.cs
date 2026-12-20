@@ -7,13 +7,13 @@ namespace GoPress.Domain.Entities
         public int ShopOwnerId { get; set; }
 
         public int ClothTypeId { get; set; }
-
+        
         public decimal Price { get; set; }
 
         // Navigation
 
-        public ApplicationUser ShopOwner { get; set; }
+        public ApplicationUser?  ShopOwner { get; set; }
 
-        public ClothType ClothType { get; set; }
+        public ClothType? ClothType { get; set; }
     }
 }

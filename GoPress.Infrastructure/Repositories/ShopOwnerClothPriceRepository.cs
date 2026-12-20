@@ -17,12 +17,28 @@ namespace GoPress.Infrastructure.Repositories
         {
             _context=context;
         }
+        public async Task AddClothTypeAsync(ClothType clothType)
+        {
+            await _context.ClothTypes.AddAsync(clothType);
+            await _context.SaveChangesAsync();
+        }
+
         public async Task AddAsync(ShopOwnerClothPrice clothPrice)
         {
-            await _context.ShopOwnerClothPrices
-                .AddAsync(clothPrice);
+            try
+            {
+                await _context.ShopOwnerClothPrices.AddAsync(clothPrice);
 
-            await _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
+            }
+            catch (Exception ex)//at the time of the saving the changes for the saving the cloth price 
+            {
+                Console.WriteLine("ERROR WHILE SAVING CLOTH PRICE");
+                Console.WriteLine(ex.Message);
+                Console.WriteLine(ex.InnerException?.Message);
+
+                throw;
+            }
         }
 
       
@@ -75,5 +91,11 @@ namespace GoPress.Infrastructure.Repositories
         }
 
        
+
+        public async Task<ClothType?> GetClothTypeByNameAsync(string name)
+        {
+            return await _context.ClothTypes
+                 .FirstOrDefaultAsync(x => x.Name.ToLower() == name.Trim());
+        }
     }
 }

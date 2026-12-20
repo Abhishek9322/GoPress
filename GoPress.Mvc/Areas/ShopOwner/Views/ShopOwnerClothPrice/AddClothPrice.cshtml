@@ -1,0 +1,242 @@
+﻿@model GoPress.Mvc.Areas.ShopOwner.Models.AddClothPriceViewModel
+
+@{
+    ViewData["Title"] = "Add Cloth Price";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/ShopOwner/ShopOwnerClothPrice/add-cloth-price.css"
+          asp-append-version="true" />
+}
+
+<div class="add-cloth-page">
+
+    <!-- PAGE HEADER -->
+    <div class="add-cloth-header">
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                <i class="fa-solid fa-tags"></i>
+            </div>
+
+            <div class="header-content">
+
+                <span class="header-label">SHOP MANAGEMENT</span>
+
+                <h2>Add Cloth Price</h2>
+
+                <p>
+                    Configure pricing for the cloth types offered by your laundry shop.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-area="ShopOwner"
+           asp-controller="ShopOwnerClothPrice"
+           asp-action="GetCloth"
+           class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Back to Prices</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-section">
+
+        <a asp-area="ShopOwner"
+           asp-controller="ShopOwnerClothPrice"
+           asp-action="GetCloth">
+            Cloth Prices
+        </a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>Add New Price</span>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="add-price-card">
+
+        <div class="form-card-header">
+
+            <div class="form-heading-icon">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+
+            <div>
+                <h3>Cloth Pricing Details</h3>
+                <p>Enter the cloth type and its service price.</p>
+            </div>
+
+        </div>
+
+
+        <div class="form-divider"></div>
+
+
+        <form asp-area="ShopOwner"
+              asp-controller="ShopOwnerClothPrice"
+              asp-action="AddClothPrice"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="validation-summary">
+            </div>
+
+
+            <!-- CLOTH TYPE -->
+            <div class="form-group">
+
+                <label asp-for="ClothTypeId">
+                    Select Cloth Type
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="input-wrapper">
+
+                    <div class="input-icon">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+
+                    <select asp-for="ClothTypeId"
+                            class="form-control cloth-select">
+
+                        <option value="0">-- Select Cloth Type --</option>
+
+                        @foreach (var cloth in Model.ClothTypes)
+                        {
+                            <option value="@cloth.ClothTypeId">
+                                @cloth.ClothName
+                            </option>
+                        }
+
+                    </select>
+
+                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+
+                </div>
+
+                <span asp-validation-for="ClothTypeId"
+                      class="field-error">
+                </span>
+
+                <small class="field-hint">
+                    Choose the cloth type for which you want to configure pricing.
+                </small>
+
+            </div>
+
+
+            <!-- PRICE -->
+            <div class="form-group">
+
+                <label asp-for="Price">
+                    Price Per Cloth
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="input-wrapper price-input-wrapper">
+
+                    <div class="currency-symbol">
+                        ₹
+                    </div>
+
+                    <input asp-for="Price"
+                           type="number"
+                           class="form-control price-input"
+                           placeholder="Enter price (e.g. 50.00)"
+                           min="0.01"
+                           max="999999"
+                           step="0.01" />
+
+                </div>
+
+                <span asp-validation-for="Price"
+                      class="field-error">
+                </span>
+
+                <small class="field-hint">
+                    Enter the amount you charge for processing one cloth.
+                </small>
+
+            </div>
+
+
+            <!-- PRICE INFORMATION -->
+            <div class="price-info-box">
+
+                <div class="info-icon">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+
+                <div class="info-content">
+
+                    <strong>Pricing Information</strong>
+
+                    <p>
+                        The configured price will be used when customers
+                        select this cloth type while creating a laundry order.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="form-actions">
+
+                <a asp-area="ShopOwner"
+                   asp-controller="ShopOwnerClothPrice"
+                   asp-action="GetCloth"
+                   class="cancel-btn">
+
+                    <i class="fa-solid fa-xmark"></i>
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="submit-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Cloth Price
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- BOTTOM NOTE -->
+    <div class="bottom-note">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        <span>
+            Make sure your pricing is accurate before saving.
+            You can update it anytime from Cloth Price Management.
+        </span>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

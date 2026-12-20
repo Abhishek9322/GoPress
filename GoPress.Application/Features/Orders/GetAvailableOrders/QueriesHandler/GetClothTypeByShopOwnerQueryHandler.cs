@@ -28,7 +28,7 @@ namespace GoPress.Application.Features.Orders.GetAvailableOrders.QueriesHandler
 
             var result = clothType.Select(cloth => new ShopOnwerClothTypeDto
             {
-                Id = cloth.Id,
+                ClothTypeId = cloth.Id,
                 ClothName = cloth.ClothType.Name
               
 
