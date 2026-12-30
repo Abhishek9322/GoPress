@@ -1,4 +1,5 @@
-﻿using GoPress.Application.Interfaces.Repositories;
+﻿using GoPress.Application.DTOs.Orders;
+using GoPress.Application.Interfaces.Repositories;
 using GoPress.Domain.Entities;
 using GoPress.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -96,6 +97,25 @@ namespace GoPress.Infrastructure.Repositories
         {
             return await _context.ClothTypes
                  .FirstOrDefaultAsync(x => x.Name.ToLower() == name.Trim());
+        }
+
+        public async Task<List<ShopOnwerClothTypeDto>> GetAllClothTypesWithPriceAsync(int shopOwnerId)
+        {
+            return await _context.ClothTypes
+                  .Where(x => !x.IsDeleted)
+                  .Select(cloth => new ShopOnwerClothTypeDto
+                 {
+                           ClothTypeId = cloth.Id,
+                           ClothName = cloth.Name,
+                           Price = _context.ShopOwnerClothPrices
+                                           .Where(price =>
+                                                  price.ClothTypeId == cloth.Id &&
+                                                  price.ShopOwnerId == shopOwnerId)
+                 .Select(price => (decimal?)price.Price)
+                 .FirstOrDefault()
+                })
+                  .AsNoTracking()
+                  .ToListAsync();
         }
     }
 }

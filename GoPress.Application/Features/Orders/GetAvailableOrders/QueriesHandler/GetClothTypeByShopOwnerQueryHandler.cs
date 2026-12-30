@@ -24,17 +24,9 @@ namespace GoPress.Application.Features.Orders.GetAvailableOrders.QueriesHandler
 
         public async Task<Response<List<ShopOnwerClothTypeDto>>> Handle(GetClothTypeByShopOwnerQuery request, CancellationToken cancellationToken)
         {
-            var clothType = await _shopOwnerClothPrice.GetClothTypeAsync(request.ShopOnwerId);
+            var clothType = await _shopOwnerClothPrice.GetAllClothTypesWithPriceAsync(request.ShopOnwerId);
 
-            var result = clothType.Select(cloth => new ShopOnwerClothTypeDto
-            {
-                ClothTypeId = cloth.Id,
-                ClothName = cloth.ClothType.Name
-              
-
-            }).ToList();
-
-            return new Response<List<ShopOnwerClothTypeDto>>(result, "All Cloth Type Of ShopOnwer");
+            return new Response<List<ShopOnwerClothTypeDto>>(clothType,"All Cloth Type Of ShopOnwer");
         }
     }
 }
