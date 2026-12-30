@@ -33,6 +33,14 @@ namespace GoPress.Api.Controllers.ShopOwner
             return Ok(response);
         }
 
+        //[HttpGet("GetAll-Clothtype")]
+        //public async Task<IActionResult> GetAllClothtype()
+        //{
+
+
+        //    return Ok();
+        //}
+
         [HttpGet("ClothType")]
         public async Task<IActionResult>GetClothType()
         {
