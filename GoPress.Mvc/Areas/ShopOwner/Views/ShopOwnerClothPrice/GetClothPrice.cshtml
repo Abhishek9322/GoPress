@@ -36,18 +36,45 @@
 
         </div>
 
-        <a asp-area="ShopOwner"
-           asp-controller="ShopOwnerClothPrice"
-           asp-action="AddClothPrice"
-           class="add-price-btn">
+        <!-- HEADER NAVIGATION LINKS -->
+       
+        <div class="header-actions">
 
-            <i class="fa-solid fa-plus"></i>
-            <span>Add Cloth Price</span>
+            <a asp-area="ShopOwner"
+               asp-controller="ShopOwnerClothPrice"
+               asp-action="AddClothPrice"
+               class="header-link active-link">
 
-        </a>
+                <i class="fa-solid fa-plus"></i>
+                Add Cloth Price
+
+            </a>
+
+            <a asp-area="ShopOwner"
+               asp-controller="ShopOwnerClothPrice"
+               asp-action="AddNewClothtype"
+               class="header-link active-link">
+
+                <i class="fa-solid fa-plus"></i>
+                Add New Cloth Type
+
+            </a>
+
+            <a asp-area="ShopOwner"
+               asp-controller="ShopOwnerClothPrice"
+               asp-action="GetAllClothType"
+               class="header-link">
+
+                <i class="fa-solid fa-shirt"></i>
+                All Cloth Types
+
+            </a>
+
+        </div>
+    
 
     </div>
-
+   
 
     <!-- NOTIFICATIONS -->
     @if (TempData["Success"] != null)

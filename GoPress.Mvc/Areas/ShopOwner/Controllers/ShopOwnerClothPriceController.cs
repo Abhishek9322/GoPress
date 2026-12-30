@@ -53,6 +53,36 @@ namespace GoPress.Mvc.Areas.ShopOwner.Controllers
         }
 
         [HttpGet]
+        public IActionResult AddNewClothtype()
+        {
+            var model = new AddClothtypeViewModel();
+            return View(model);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AddNewClothtype(AddClothtypeViewModel model)
+        {
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var response = await _apiService.PostAsync<AddClothtypeViewModel, Response<string>>
+            (
+                "api/ShopOwner/ClothPrice/AddCloth-Type", model
+            );
+
+            if (response == null)
+            {
+                ModelState.AddModelError(string.Empty, "Unable to add cloth type.");
+                return View(model);
+            }
+            TempData["Success"] = response.Message;
+            return RedirectToAction(nameof(GetAllClothType));
+        }
+
+        [HttpGet]
         public async Task<IActionResult> AddClothPrice()
         {
             var model = new AddClothPriceViewModel();

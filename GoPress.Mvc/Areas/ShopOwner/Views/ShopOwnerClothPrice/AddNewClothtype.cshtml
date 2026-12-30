@@ -1,0 +1,163 @@
+﻿
+@model GoPress.Mvc.Areas.ShopOwner.Models.AddClothtypeViewModel
+
+@{
+    ViewData["Title"] = "Add Cloth Type";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/ShopOwner/ShopOwnerClothPrice/add-cloth-type.css"
+          asp-append-version="true" />
+}
+
+<div class="add-cloth-page">
+
+    <!-- PAGE HEADER -->
+    <div class="add-cloth-header">
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+
+            <div class="header-content">
+
+                <span class="header-label">SHOP MANAGEMENT</span>
+
+                <h2>Add New Cloth Type</h2>
+
+                <p>
+                    Register a new cloth category for your laundry services.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-area="ShopOwner"
+           asp-controller="ShopOwnerClothPrice"
+           asp-action="GetAllClothType"
+           class="back-link">
+
+            <i class="fa-solid fa-arrow-left"></i>
+            All Cloth Types
+
+        </a>
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="cloth-alert error-alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            @TempData["Error"]
+        </div>
+    }
+
+
+    <!-- FORM CARD -->
+    <div class="add-cloth-card">
+
+        <div class="form-card-header">
+
+            <div class="form-title-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <div>
+                <h3>Cloth Information</h3>
+                <p>Enter the details of the new cloth category.</p>
+            </div>
+
+        </div>
+
+
+        <div class="form-divider"></div>
+
+
+        <form asp-area="ShopOwner"
+              asp-controller="ShopOwnerClothPrice"
+              asp-action="AddNewClothtype"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+
+                <label asp-for="Name">
+                    Cloth Name
+                    <span class="required-star">*</span>
+                </label>
+
+                <div class="input-wrapper">
+
+                    <i class="fa-solid fa-shirt input-icon"></i>
+
+                    <input asp-for="Name"
+                           type="text"
+                           class="cloth-input"
+                           placeholder="Enter cloth name (e.g. Shirt, Jeans)"
+                           autocomplete="off" />
+
+                </div>
+
+                <span asp-validation-for="Name"
+                      class="validation-message">
+                </span>
+
+                <small class="input-help">
+                    Enter a unique cloth category name.
+                </small>
+
+            </div>
+
+
+            <!-- FORM ACTIONS -->
+            <div class="form-actions">
+
+                <a asp-area="ShopOwner"
+                   asp-controller="ShopOwnerClothPrice"
+                   asp-action="GetAllClothType"
+                   class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="save-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Cloth Type
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- INFORMATION NOTE -->
+    <div class="cloth-info-note">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <p>
+            Once added, this cloth type will be available for shop owners
+            when configuring their laundry service prices.
+        </p>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
