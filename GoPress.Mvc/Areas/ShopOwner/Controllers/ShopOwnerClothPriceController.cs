@@ -14,7 +14,7 @@ namespace GoPress.Mvc.Areas.ShopOwner.Controllers
             _apiService = apiService;
         }
         [HttpGet]
-        public async Task<IActionResult>GetCloth()
+        public async Task<IActionResult> GetClothPrice()
         {
             var response = await _apiService.GetAsync<Response<List<ShopOwnerClothPriceViewModel>>>
             (
@@ -29,6 +29,24 @@ namespace GoPress.Mvc.Areas.ShopOwner.Controllers
                                     "Unable to load cloth prices.";
 
                 return View(new List<ShopOwnerClothPriceViewModel>());
+            }
+
+            return View(response.Data);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllClothType()
+        {
+            var response = await _apiService.GetAsync<Response<List<ClothTypeViewModel>>>
+                (
+                "api/ShopOwner/ClothPrice/ClothType"
+                );
+
+            if (response == null || !response.Succeeded ||response.Data == null)
+            {
+                TempData["Error"] = response?.Message ?? "Unable to load cloth types.";
+                return View(new List<ClothTypeViewModel>());
             }
 
             return View(response.Data);
@@ -75,7 +93,7 @@ namespace GoPress.Mvc.Areas.ShopOwner.Controllers
             }
 
             TempData["Success"] = response.Message;
-            return RedirectToAction(nameof(GetCloth));
+            return RedirectToAction(nameof(GetClothPrice));
         }
 
         private async Task LoadClothTypes(AddClothPriceViewModel model)

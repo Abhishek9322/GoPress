@@ -1,0 +1,220 @@
+﻿
+@model List<GoPress.Mvc.Areas.ShopOwner.Models.ClothTypeViewModel>
+
+@{
+    ViewData["Title"] = "Cloth Types";
+    Layout = "_Layout";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/ShopOwner/ShopOwnerClothPrice/shopOnwercloth-type.css"
+          asp-append-version="true" />
+}
+
+<div class="cloth-type-page">
+
+    <!-- PAGE HEADER -->
+    <div class="cloth-type-header">
+
+        <div class="header-left">
+
+            <div class="header-icon">
+                <i class="fa-solid fa-shirt"></i>
+            </div>
+
+            <div class="header-content">
+
+                <span class="header-label">SHOP MANAGEMENT</span>
+
+                <h2>Cloth Types</h2>
+
+                <p>Manage and view all available cloth types.</p>
+
+            </div>
+
+        </div>
+
+        <a asp-area="ShopOwner"
+           asp-controller="ShopOwnerClothPrice"
+           asp-action="AddClothType"
+           class="add-cloth-btn">
+
+            <i class="fa-solid fa-plus"></i>
+            Add Cloth Type
+
+        </a>
+
+    </div>
+
+
+    <!-- ALERT MESSAGES -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="cloth-alert success-alert">
+            <i class="fa-solid fa-circle-check"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="cloth-alert error-alert">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            @TempData["Error"]
+        </div>
+    }
+
+
+    <!-- SUMMARY CARD -->
+    <div class="cloth-summary">
+
+        <div class="summary-left">
+
+            <div class="summary-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <div class="summary-content">
+
+                <span class="summary-label">
+                    TOTAL CLOTH TYPES
+                </span>
+
+                <h3>@(Model?.Count ?? 0)</h3>
+
+                <p>Available cloth categories in GoPress</p>
+
+            </div>
+
+        </div>
+
+        <div class="summary-decoration">
+            <i class="fa-solid fa-shirt"></i>
+        </div>
+
+    </div>
+
+
+    <!-- CLOTH TYPE LIST -->
+    <div class="cloth-list-section">
+
+        <div class="section-header">
+
+            <div>
+                <h3>Available Cloth Types</h3>
+                <p>View all registered cloth categories.</p>
+            </div>
+
+            <span class="cloth-count">
+                <i class="fa-solid fa-list"></i>
+                @(Model?.Count ?? 0) Types
+            </span>
+
+        </div>
+
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-container">
+
+                <table class="cloth-type-table">
+
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>CLOTH INFORMATION</th>
+                            <th>CLOTH TYPE ID</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @{
+                            int serialNumber = 1;
+                        }
+
+                        @foreach (var cloth in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    <span class="serial-number">
+                                        @serialNumber
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="cloth-info">
+
+                                        <div class="cloth-avatar">
+                                            <i class="fa-solid fa-shirt"></i>
+                                        </div>
+
+                                        <div class="cloth-details">
+
+                                            <strong>
+                                                @cloth.ClothName
+                                            </strong>
+
+                                            <span>
+                                                Registered cloth category
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    <span class="cloth-id">
+                                        #@cloth.ClothTypeId
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            serialNumber++;
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <!-- EMPTY STATE -->
+            <div class="empty-cloth-state">
+
+                <div class="empty-icon">
+                    <i class="fa-solid fa-shirt"></i>
+                </div>
+
+                <h3>No Cloth Types Found</h3>
+
+                <p>
+                    You haven't added any cloth types yet.
+                    Start by adding your first cloth category.
+                </p>
+
+                <a asp-area="ShopOwner"
+                   asp-controller="ShopOwnerClothPrice"
+                   asp-action="AddClothType"
+                   class="empty-add-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add Your First Cloth Type
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
