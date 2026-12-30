@@ -12,10 +12,57 @@
 }
 
 
+
+
+/* HEADER TEXT LINKS */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-shrink: 0;
+}
+
+.header-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    white-space: nowrap;
+    transition: all .25s ease;
+}
+
+    .header-link:hover,
+    .header-link.active-link {
+        color: #1597d0;
+    }
+
+    .header-link i {
+        font-size: 13px;
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .cloth-price-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+}
+
 /* =====================================================
    PAGE HEADER
 ===================================================== */
-
 .cloth-price-header {
     display: flex;
     justify-content: space-between;
