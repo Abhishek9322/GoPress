@@ -28,15 +28,13 @@ namespace GoPress.Infrastructure
             IConfiguration configuration)
         {
             //datbse 
-            service
-                .AddDbContext<ApplicationDbContext>(options =>
+            service.AddDbContext<ApplicationDbContext>(options =>
             {
                 options.UseSqlServer(configuration.GetConnectionString("StartConnection"));
             });
 
 
-          service.AddValidatorsFromAssemblyContaining<ApproveUserCommandValidator>();
-
+            service.AddValidatorsFromAssemblyContaining<ApproveUserCommandValidator>();
             service.AddTransient(typeof(IPipelineBehavior<,>),typeof(ValidationBehavior<,>));
 
             // Repository and interface and the service inject here 

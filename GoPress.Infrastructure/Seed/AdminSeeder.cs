@@ -15,9 +15,7 @@ namespace GoPress.Infrastructure.Seed
         public static async Task SeedAdminAsync(ApplicationDbContext context)
         {
             // Check if Admin already exists
-            var adminExists = await context
-                .ApplicationUsers
-                .AnyAsync(x => x.Role == UserRoleenum.Admin);
+            var adminExists = await context.ApplicationUsers.AnyAsync(x => x.Role == UserRoleenum.Admin);
 
             if (adminExists)
             {
@@ -27,25 +25,15 @@ namespace GoPress.Infrastructure.Seed
             var admin = new ApplicationUser
             {
                 FullName = "Super Admin",
-
                 Email = "pran@gopress.com",
-
                 PhoneNumber = "9322395458",
-
-                // BCrypt Password
-                PasswordHash =
-                    BCrypt.Net.BCrypt.HashPassword(
-                        "pran@123"),
-
+                PasswordHash =BCrypt.Net.BCrypt.HashPassword("pran@123"),
                 Role = UserRoleenum.Admin,
-
                 IsApproved = true,
-
                 IsActive = true
             };
 
             await context.ApplicationUsers.AddAsync(admin);
-
             await context.SaveChangesAsync();
         }
 
