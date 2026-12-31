@@ -53,14 +53,7 @@ namespace GoPress.Infrastructure.Repositories
                    x.ClothTypeId == clothTypeId);
         }
 
-        public async Task<List<ShopOwnerClothPrice>> GetClothTypeAsync(int shopOwnerId)
-        {
-            return await _context.ShopOwnerClothPrices
-                 .Include(x => x.ClothType)
-                 .Where(x => x.ShopOwnerId == shopOwnerId)
-                 .AsNoTracking()
-                 .ToListAsync();
-        }
+      
         public async Task<List<ShopOwnerClothPrice>> GetByShopOwnerIdAsync(int shopOwnerId)
         {
             return await _context.ShopOwnerClothPrices

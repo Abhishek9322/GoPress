@@ -14,7 +14,7 @@ namespace GoPress.Application.Interfaces.Repositories
         Task AddAsync(ShopOwnerClothPrice clothPrice);
         Task<ClothType?> GetClothTypeByNameAsync(string name);
         Task<ShopOwnerClothPrice?> GetByShopOwnerAndClothTypeAsync(int shopOwnerId,int clothTypeId);
-        Task<List<ShopOwnerClothPrice>> GetClothTypeAsync(int shopOwnerId);
+       
 
         Task<List<ShopOnwerClothTypeDto>> GetAllClothTypesWithPriceAsync(int shopOwnerId);
         Task<List<ShopOwnerClothPrice>> GetByShopOwnerIdAsync(int shopOwnerId);
