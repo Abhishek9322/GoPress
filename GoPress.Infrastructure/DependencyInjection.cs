@@ -53,6 +53,8 @@ namespace GoPress.Infrastructure
 
             service.AddScoped<IOtpGanraterRepository, OtpGanraterRepository>();
             service.AddScoped<ISmsService, SmsService>();
+            service.AddScoped<IOtpService, OtpService>();
+            service.AddScoped<IOrderDeliveryOtpRepository, OrderDeliveryOtpRepository>();   
 
             service.AddSingleton<ICacheService, CacheService>();
             service.AddMemoryCache();

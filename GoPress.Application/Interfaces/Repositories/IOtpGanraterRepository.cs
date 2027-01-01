@@ -9,4 +9,5 @@ namespace GoPress.Application.Interfaces.Repositories
     public interface IOtpGanraterRepository
     {
     }
+
 }
