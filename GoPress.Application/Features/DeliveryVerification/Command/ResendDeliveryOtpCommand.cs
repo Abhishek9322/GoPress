@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GoPress.Application.Features.DeliveryVerification.Command
 {
-    internal class ResendDeliveryOtpCommand
+    public class ResendDeliveryOtpCommand
     {
     }
 }

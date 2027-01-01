@@ -1,4 +1,5 @@
 ﻿using GoPress.Api.Extensions;
+using GoPress.Application.Features.DeliveryVerification.Command;
 using GoPress.Application.Features.Orders.AcceptOrder.Comman;
 using GoPress.Application.Features.Orders.AcceptOrder.Command;
 using GoPress.Application.Features.Orders.GetAvailableOrders.Queries;
@@ -19,7 +20,7 @@ namespace GoPress.Api.Controllers.DeliveryBoy
         private readonly IMediator _mediator;
         public DeliveryBoyOrdersController(IMediator mediator)
         {
-             _mediator = mediator;
+            _mediator = mediator;
         }
 
         [HttpGet("available")]
@@ -41,7 +42,7 @@ namespace GoPress.Api.Controllers.DeliveryBoy
                 deliveryBoyId = currentUser.UserId
             };
 
-            var response=await _mediator.Send(command);
+            var response = await _mediator.Send(command);
 
             return Ok(response);
         }
@@ -65,7 +66,7 @@ namespace GoPress.Api.Controllers.DeliveryBoy
 
 
 
-        
+
         [HttpGet]     //Extra thing will mpdify  to see order histry of the dboy here
         public async Task<IActionResult> GetDeliveryOrders()
         {
@@ -100,14 +101,14 @@ namespace GoPress.Api.Controllers.DeliveryBoy
         [HttpGet("PickUpCompleteOrder")]
         public async Task<IActionResult> GetPickupCompletedOrders()
         {
-            var currentUser= User.GetCurrentUser();
+            var currentUser = User.GetCurrentUser();
 
             var query = new GetAllPickupCompletedOrdersByDeliveryBoyQuery
             {
                 deliveryBoyId = currentUser.UserId
             };
 
-            var response=await _mediator.Send(query);
+            var response = await _mediator.Send(query);
 
             return Ok(response);
         }
@@ -128,23 +129,6 @@ namespace GoPress.Api.Controllers.DeliveryBoy
             return Ok(response);
         }
 
-        //for this Don From ShopOwner Side 
-
-        //[HttpPut("{orderId}/Out-For-delivery")]
-        //public async Task<IActionResult> OutForDelivery(int orderId)
-        //{
-        //    var currentUser = User.GetCurrentUser();
-
-        //    var command = new StartDeliveryCommand
-        //    {
-        //        OrderId = orderId, 
-        //        DeliveryBoyId =currentUser.UserId
-        //    };
-
-        //    var response = await _mediator.Send(command);
-
-        //    return Ok(response);
-        //}
 
         [HttpGet("Out-For-Delivery-Orders")]
         public async Task<IActionResult> GetAllOutForDeliveryOrders()
@@ -158,6 +142,7 @@ namespace GoPress.Api.Controllers.DeliveryBoy
             return Ok(response);
         }
 
+        // for this adding new action method 
 
         [HttpPut("{orderId}/deliver")]
         public async Task<IActionResult> DeliverOrder(int orderId)
@@ -167,7 +152,7 @@ namespace GoPress.Api.Controllers.DeliveryBoy
             var command = new DeliverOrderCommand
             {
                 OrderId = orderId,
-                DeliveryBoyId =currentUser.UserId
+                DeliveryBoyId = currentUser.UserId
             };
 
             var response = await _mediator.Send(command);
@@ -176,20 +161,45 @@ namespace GoPress.Api.Controllers.DeliveryBoy
         }
 
         [HttpGet("delivered")]
-        public async Task<IActionResult>GetDeliveredOrders()
+        public async Task<IActionResult> GetDeliveredOrders()
         {
-            var currentUser =User.GetCurrentUser();
+            var currentUser = User.GetCurrentUser();
 
-            var query =new GetComplitedOrderByDBoyQuery
+            var query = new GetComplitedOrderByDBoyQuery
             {
-                    DeliveryBoyId = currentUser.UserId
+                DeliveryBoyId = currentUser.UserId
             };
 
-            var response =await _mediator.Send(query);
+            var response = await _mediator.Send(query);
 
             return Ok(response);
         }
 
 
+
+        //new action method 
+        [HttpPost("{orderId}/generate-delivery-otp")]
+        public async Task<IActionResult> GenerateDeliveryOtp(int orderId)
+        {
+            var currentUser = User.GetCurrentUser();
+            var command = new GenerateDeliveryOtpCommand
+            {
+                OrderId = orderId,
+                DeliveryBoyId = currentUser.UserId
+            };
+            var response = await _mediator.Send(command);
+            return Ok(response);
+        }
+
+        [HttpPost("verify-delivery-otp")]
+        public async Task<IActionResult> VerifyDeliveryOtp(VerifyDeliveryOtpCommand command)
+        {
+            var currentUser = User.GetCurrentUser();
+
+            command.DeliveryBoyId = currentUser.UserId;
+
+            var response = await _mediator.Send(command);
+            return Ok(response);
+        }
     }
 }

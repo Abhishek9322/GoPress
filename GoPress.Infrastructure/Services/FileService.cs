@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace GoPress.Infrastructure.Services
 {
-    internal class FileService
+    public class FileService
     {
     }
 }

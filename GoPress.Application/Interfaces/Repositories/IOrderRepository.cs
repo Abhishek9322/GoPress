@@ -48,6 +48,8 @@ namespace GoPress.Application.Interfaces.Repositories
 
         Task<Order?> GetByIdForUpdateOrder(int id);
 
+
+        Task<Order?> GetOrderForDeliveryOtpAsync(int orderId);
         void RemoveOrderItems(IEnumerable<OrderItem> orderItems);
         Task UpdateAsync(Order order);
         Task DeleteAsync(Order order);

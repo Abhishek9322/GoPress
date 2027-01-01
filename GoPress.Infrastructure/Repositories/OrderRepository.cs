@@ -284,6 +284,11 @@ namespace GoPress.Infrastructure.Repositories
                 .ToListAsync();
         }
 
-       
+        public async Task<Order?> GetOrderForDeliveryOtpAsync(int orderId)
+        {
+           return await _context.Orders
+                .Include(x=>x.Customer)
+                .FirstOrDefaultAsync(x=>x.Id== orderId);
+        }
     }
 }
