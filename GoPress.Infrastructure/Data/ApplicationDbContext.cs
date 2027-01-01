@@ -28,6 +28,9 @@ namespace GoPress.Infrastructure.Data
 
         public DbSet<SupportMessage> SupportMessages { get; set; }
         public DbSet <SupportTicket> SupportTickets { get; set; }
+
+
+        public DbSet<OrderDeliveryotp> OrderDeliveryotps { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -250,6 +253,13 @@ namespace GoPress.Infrastructure.Data
             modelBuilder.Entity<SupportMessage>()
                 .HasIndex(x => x.SenderId);
 
+
+            //SMS OTP Relationships
+            modelBuilder.Entity<OrderDeliveryotp>()
+                .HasOne(x => x.Order)
+                .WithMany(x => x.DeliveryOtps)
+                .HasForeignKey(x => x.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
 
 
         }
