@@ -46,5 +46,7 @@ namespace GoPress.Domain.Entities
         public ICollection<OrderItem> OrderItems { get; set; }
 
         public ICollection<SupportTicket> SupportTickets { get; set; }= new List<SupportTicket>();
+
+        public ICollection<OrderDeliveryotp> DeliveryOtps { get; set; } = new List<OrderDeliveryotp>();
     }
 }

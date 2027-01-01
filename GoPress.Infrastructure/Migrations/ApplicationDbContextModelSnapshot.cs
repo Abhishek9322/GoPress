@@ -275,6 +275,49 @@ namespace GoPress.Infrastructure.Migrations
                     b.ToTable("Orders");
                 });
 
+            modelBuilder.Entity("GoPress.Domain.Entities.OrderDeliveryotp", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiryTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("FailedAttempts")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsVerified")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OtpHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("VerifiedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrderId");
+
+                    b.ToTable("OrderDeliveryotps");
+                });
+
             modelBuilder.Entity("GoPress.Domain.Entities.OrderItem", b =>
                 {
                     b.Property<int>("Id")
@@ -640,6 +683,17 @@ namespace GoPress.Infrastructure.Migrations
                     b.Navigation("ShopOwner");
                 });
 
+            modelBuilder.Entity("GoPress.Domain.Entities.OrderDeliveryotp", b =>
+                {
+                    b.HasOne("GoPress.Domain.Entities.Order", "Order")
+                        .WithMany("DeliveryOtps")
+                        .HasForeignKey("OrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("GoPress.Domain.Entities.OrderItem", b =>
                 {
                     b.HasOne("GoPress.Domain.Entities.ClothType", "ClothType")
@@ -770,6 +824,8 @@ namespace GoPress.Infrastructure.Migrations
 
             modelBuilder.Entity("GoPress.Domain.Entities.Order", b =>
                 {
+                    b.Navigation("DeliveryOtps");
+
                     b.Navigation("OrderItems");
 
                     b.Navigation("SupportTickets");
