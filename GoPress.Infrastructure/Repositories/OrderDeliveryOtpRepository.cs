@@ -1,5 +1,7 @@
 ﻿using GoPress.Application.Interfaces.Repositories;
 using GoPress.Domain.Entities;
+using GoPress.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,23 +12,29 @@ namespace GoPress.Infrastructure.Repositories
 {
     public class OrderDeliveryOtpRepository : IOrderDeliveryOtpRepository
     {
-        public OrderDeliveryOtpRepository()
+        private readonly ApplicationDbContext _context; 
+        public OrderDeliveryOtpRepository(ApplicationDbContext context)
         {
-            
+            _context = context;
         }
-        public Task AddAsync(OrderDeliveryotp otp)
+        public async Task AddAsync(OrderDeliveryotp otp)
         {
-            throw new NotImplementedException();
-        }
-
-        public Task<OrderDeliveryotp?> GetActiveOtpAsync(int orderId)
-        {
-            throw new NotImplementedException();
+            await _context.OrderDeliveryotps.AddAsync(otp);
+            await _context.SaveChangesAsync();
         }
 
-        public Task UpdateAsync(OrderDeliveryotp otp)
+        public async Task<OrderDeliveryotp?> GetActiveOtpAsync(int orderId)
         {
-            throw new NotImplementedException();
+           return await _context.OrderDeliveryotps
+                .Where(o=>o.OrderId == orderId &&! o.IsVerified&&o.ExpiryTime > DateTime.UtcNow)
+                .OrderByDescending(o => o.CreatedAt)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task UpdateAsync(OrderDeliveryotp otp)
+        {
+            _context.OrderDeliveryotps.Update(otp);
+            await _context.SaveChangesAsync();
         }
     }
 }
