@@ -64,8 +64,7 @@ namespace GoPress.Application.Features.DeliveryVerification.CommandHndler
                 return new Response<string>(
                     "Customer mobile number is not available");
             }
-            var existingOtp = await _orderDeliveryOtpRepository
-               .GetActiveOtpAsync(request.OrderId);
+            var existingOtp = await _orderDeliveryOtpRepository.GetActiveOtpAsync(request.OrderId);
 
             if (existingOtp != null)
             {
