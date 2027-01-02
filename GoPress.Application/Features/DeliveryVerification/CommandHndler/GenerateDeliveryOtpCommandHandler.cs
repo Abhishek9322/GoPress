@@ -68,19 +68,18 @@ namespace GoPress.Application.Features.DeliveryVerification.CommandHndler
 
             if (existingOtp != null)
             {
-                // Invalidate previous OTP
+                
                 existingOtp.ExpiryTime = DateTime.UtcNow;
 
                 await _orderDeliveryOtpRepository.UpdateAsync(existingOtp);
             }
 
-            // 6. Generate OTP
+          
             var otp = _otpService.GenerateOtp();
 
-            // 7. Hash OTP
             var otpHash = _otpService.HashOtp(otp);
 
-            // 8. Create OTP entity
+          
             var deliveryOtp = new OrderDeliveryotp
             {
                 OrderId = request.OrderId,
@@ -91,10 +90,9 @@ namespace GoPress.Application.Features.DeliveryVerification.CommandHndler
                 IsVerified = false
             };
 
-            // 9. Save OTP hash
+          
             await _orderDeliveryOtpRepository.AddAsync(deliveryOtp);
 
-            // 10. Send OTP to customer
             try
             {
                 var message =
@@ -107,7 +105,7 @@ namespace GoPress.Application.Features.DeliveryVerification.CommandHndler
             }
             catch (Exception ex)
             {
-                // Invalidate OTP if SMS sending fails
+              
                 deliveryOtp.ExpiryTime = DateTime.UtcNow;
 
                 await _orderDeliveryOtpRepository.UpdateAsync(deliveryOtp);

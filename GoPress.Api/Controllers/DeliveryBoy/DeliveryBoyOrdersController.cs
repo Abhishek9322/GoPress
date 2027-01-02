@@ -144,21 +144,21 @@ namespace GoPress.Api.Controllers.DeliveryBoy
 
         // for this adding new action method 
 
-        [HttpPut("{orderId}/deliver")]
-        public async Task<IActionResult> DeliverOrder(int orderId)
-        {
-            var currentUser = User.GetCurrentUser();
+        //[HttpPut("{orderId}/deliver")]
+        //public async Task<IActionResult> DeliverOrder(int orderId)
+        //{
+        //    var currentUser = User.GetCurrentUser();
 
-            var command = new DeliverOrderCommand
-            {
-                OrderId = orderId,
-                DeliveryBoyId = currentUser.UserId
-            };
+        //    var command = new DeliverOrderCommand
+        //    {
+        //        OrderId = orderId,
+        //        DeliveryBoyId = currentUser.UserId
+        //    };
 
-            var response = await _mediator.Send(command);
+        //    var response = await _mediator.Send(command);
 
-            return Ok(response);
-        }
+        //    return Ok(response);
+        //}
 
         [HttpGet("delivered")]
         public async Task<IActionResult> GetDeliveredOrders()
