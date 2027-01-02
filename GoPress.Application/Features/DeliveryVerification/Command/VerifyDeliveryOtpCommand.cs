@@ -10,6 +10,8 @@ namespace GoPress.Application.Features.DeliveryVerification.Command
 {
     public class VerifyDeliveryOtpCommand:IRequest<Response<string>>
     {
+        public int orderId { get; set; }
         public int DeliveryBoyId { get; set; }
+        public string Otp { get; set; }
     }
 }
